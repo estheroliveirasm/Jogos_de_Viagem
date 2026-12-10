@@ -1,212 +1,171 @@
 
 const STORAGE_KEY = "jogosDeViagemHistorico";
 
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+
 const state = {
-  selectedGame: null,
-  settings: {},
-  teams: [],
+  game: null,
   players: [],
-  currentTeam: 0,
+  scores: {},
   round: 1,
   rounds: 3,
-  scores: [0, 0],
+  settings: {},
+  history: [],
+  usedCelebs: [],
   usedWords: [],
-  matchHistory: [],
-  timer: null
+  timer: null,
+  turn: 0,
+  submissions: {},
+  votes: {},
+  secret: null,
+  clueIndex: 0,
+  wrong: 0,
+  matchLog: [],
+  tiebreak: false,
+  tiePlayers: [],
+  tieScores: {},
+  originalPlayers: [],
+  originalScores: {},
+  originalGame: null,
+  originalRounds: 0
 };
 
-const categoryWords = {
-  "Famosos": () => celebrities.map(person => person.name),
-  "Música": [
-    "Evidências", "Show", "Violão", "Bateria", "Microfone",
-    "Sertanejo", "Rock", "Pagode", "Piano", "Karaokê",
-    "Festival", "Cantor", "Banda", "Guitarra", "Compositor"
-  ],
-  "Cinema": [
-    "Titanic", "Shrek", "Harry Potter", "Toy Story", "Vingadores",
-    "Filme de terror", "Comédia", "Desenho animado", "Cinema",
-    "Diretor", "Oscar", "Série", "Novela", "Animação"
-  ],
-  "Personagens": [
-    "Homem-Aranha", "Batman", "Cinderela", "Mickey Mouse",
-    "Barbie", "Homer Simpson", "Darth Vader", "Elsa",
-    "Chaves", "Superman", "Bob Esponja", "Mulher-Maravilha"
-  ],
-  "Profissões": [
-    "Médico", "Professor", "Bombeiro", "Advogado",
-    "Engenheiro", "Dentista", "Cozinheiro", "Piloto",
-    "Veterinário", "Policial", "Arquiteto", "Jornalista"
-  ],
-  "Animais": [
-    "Elefante", "Girafa", "Cachorro", "Gato", "Leão",
-    "Tubarão", "Pinguim", "Canguru", "Golfinho", "Macaco",
-    "Jacaré", "Borboleta", "Cavalo", "Tartaruga"
-  ],
-  "Objetos": [
-    "Celular", "Geladeira", "Escova de dentes", "Guarda-chuva",
-    "Mala", "Óculos", "Controle remoto", "Travesseiro",
-    "Ventilador", "Tesoura", "Relógio", "Panela"
-  ],
-  "Lugares": [
-    "Brasil", "Argentina", "Paris", "Rio de Janeiro",
-    "Florianópolis", "Torres", "Nova York", "Japão",
-    "Praia", "Aeroporto", "Shopping", "Disney"
-  ],
-  "Esportes": [
-    "Futebol", "Vôlei", "Tênis", "Natação", "Basquete",
-    "Surfe", "Ginástica", "Judô", "Corrida", "Skate",
-    "Fórmula 1", "Ginástica artística"
-  ]
-};
-
-const generalWords = [
-  "Abacaxi", "Bicicleta", "Cachorro", "Chocolate", "Elefante",
-  "Futebol", "Girafa", "Hospital", "Microfone", "Montanha",
-  "Professor", "Relógio", "Violão", "Avião", "Praia",
-  "Escada", "Sorvete", "Travesseiro", "Chuveiro", "Borboleta",
-  "Mochila", "Pipoca", "Elevador", "Dinossauro", "Geladeira",
-  "Semáforo", "Canguru", "Picolé", "Guarda-chuva", "Biblioteca",
-  "Aspirador", "Dentista", "Fantasma", "Pirata", "Espelho",
-  "Cafeteira", "Patinete", "Almofada", "Panqueca", "Micro-ondas",
-  "Escorregador", "Satélite", "Labirinto", "Formigueiro", "Carrossel"
-];
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
+const esc = value =>
+  String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
-    "'": "&#039;"
+    "'": "&#39;"
   })[char]);
+
+const shuffle = array => [...array].sort(() => Math.random() - 0.5);
+const pick = array => array[Math.floor(Math.random() * array.length)];
+
+function screen(id) {
+  $$(".screen").forEach(element => element.classList.remove("active"));
+  $("#" + id)?.classList.add("active");
 }
 
-function shuffle(array) {
-  return [...array].sort(() => Math.random() - 0.5);
-}
-
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(screen => {
-    screen.classList.remove("active");
-  });
-
-  document.getElementById(id).classList.add("active");
-}
-
-function loadHistory() {
+function load() {
   try {
-    state.matchHistory = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "[]"
-    );
+    state.history = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(state.history)) state.history = [];
   } catch {
-    state.matchHistory = [];
+    state.history = [];
   }
 }
 
-function saveHistory() {
-  state.matchHistory = state.matchHistory.slice(-50);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.matchHistory));
+function save() {
+  state.history = state.history.slice(-50);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history));
+}
+
+function board() {
+  $("#scoreboard").innerHTML = state.players.map(player => `
+    <div class="score-team">
+      <span>${esc(player)}</span>
+      <span class="score-number">${state.scores[player] || 0}</span>
+    </div>
+  `).join("");
+}
+
+function card(html) {
+  $("#matchContent").innerHTML = `<div class="match-card">${html}</div>`;
 }
 
 function renderGames() {
-  const container = document.getElementById("gamesList");
-
-  container.innerHTML = games.map(game => `
+  $("#gamesList").innerHTML = games.map(game => `
     <button class="game-card ${game.color}" data-game="${game.id}">
       <span class="game-icon">${game.icon}</span>
-      <h3>${escapeHTML(game.name)}</h3>
-      <p>${escapeHTML(game.description)}</p>
+      <h3>${esc(game.name)}</h3>
+      <p>${esc(game.description)}</p>
     </button>
   `).join("");
 
-  container.querySelectorAll("[data-game]").forEach(button => {
-    button.addEventListener("click", () => {
-      selectGame(button.dataset.game);
-    });
+  $$("[data-game]").forEach(button => {
+    button.onclick = () => selectGame(button.dataset.game);
   });
 }
 
 function selectGame(id) {
-  state.selectedGame = games.find(game => game.id === id);
+  state.game = games.find(game => game.id === id);
 
-  if (!state.selectedGame) return;
-
-  const game = state.selectedGame;
-
-  document.getElementById("gameInfo").innerHTML = `
+  $("#gameInfo").innerHTML = `
     <div class="info-card">
-      <span class="game-icon">${game.icon}</span>
-      <h2>${escapeHTML(game.name)}</h2>
-      <p>${escapeHTML(game.description)}</p>
+      <span class="game-icon">${state.game.icon}</span>
+      <h2>${esc(state.game.name)}</h2>
+      <p>${esc(state.game.description)}</p>
       <h3>Como jogar</h3>
       <ul>
-        ${game.rules.map(rule => `<li>${escapeHTML(rule)}</li>`).join("")}
+        ${state.game.rules.map(rule => `<li>${esc(rule)}</li>`).join("")}
       </ul>
       <button id="startSetup" class="primary-button">COMEÇAR</button>
     </div>
   `;
 
-  document.getElementById("startSetup").addEventListener("click", renderSetup);
-  showScreen("gameInfoScreen");
+  $("#startSetup").onclick = renderSetup;
+  screen("gameInfoScreen");
 }
 
 function renderSetup() {
-  const gameId = state.selectedGame.id;
-  const isWho = gameId === "quem-sou-eu";
-  const isClue = gameId === "palavra-com-dica";
+  const id = state.game.id;
 
-  document.getElementById("setupContent").innerHTML = `
+  $("#setupContent").innerHTML = `
     <div class="setup-card">
       <h3>Participantes</h3>
-      <p>Cadastre de 2 a 4 pessoas e escolha a equipe de cada uma.</p>
+      <p>Cadastre de 2 a 5 pessoas. Cada participante joga individualmente.</p>
 
-      ${[1, 2, 3, 4].map(number => `
+      ${[1, 2, 3, 4, 5].map(number => `
         <div class="player-row">
           <input id="player${number}"
-            placeholder="Nome do participante ${number}">
-          <select id="team${number}">
-            <option value="0">Equipe 1</option>
-            <option value="1" ${number === 2 || number === 4 ? "selected" : ""}>
-              Equipe 2
-            </option>
-          </select>
+            placeholder="Nome do participante ${number}"
+            maxlength="24">
         </div>
       `).join("")}
 
       <div class="form-group">
         <label>Quantidade de rodadas</label>
         <select id="roundCount">
-          ${Array.from({ length: 18 }, (_, i) =>
-            `<option value="${i + 3}" ${i === 0 ? "selected" : ""}>
-              ${i + 3}
-            </option>`
-          ).join("")}
+          ${Array.from({ length: 20 }, (_, index) => `
+            <option value="${index + 1}" ${index === 2 ? "selected" : ""}>
+              ${index + 1}
+            </option>
+          `).join("")}
         </select>
       </div>
 
-      ${isWho ? `
+      ${id === "quem-sou-eu" ? `
         <div class="form-group">
           <label>Categoria</label>
           <select id="category">
             ${categories.map(category =>
-              `<option value="${escapeHTML(category)}">
-                ${escapeHTML(category)}
-              </option>`
+              `<option>${esc(category)}</option>`
             ).join("")}
           </select>
-        </div>
 
-        <div class="form-group">
           <label>Dificuldade</label>
           <select id="difficulty">
-            ${difficulties.map(level =>
-              `<option value="${level}">${level}</option>`
+            ${difficulties.map(difficulty =>
+              `<option>${esc(difficulty)}</option>`
             ).join("")}
           </select>
         </div>
       ` : ""}
 
-      ${isClue ? `
+      ${id === "altura-famosos" || id === "idade-famosos" ? `
+        <div class="form-group">
+          <label>Categoria de famosos</label>
+          <select id="celebrityCategory">
+            <option value="all">Todos os famosos</option>
+            <option value="national">Famosos nacionais</option>
+            <option value="international">Famosos internacionais</option>
+          </select>
+        </div>
+      ` : ""}
+
+      ${id === "palavra-com-dica" ? `
         <div class="form-group">
           <label>Tempo por rodada</label>
           <select id="timerDuration">
@@ -214,13 +173,11 @@ function renderSetup() {
               `<option value="${time}">${time} segundos</option>`
             ).join("")}
           </select>
-        </div>
 
-        <div class="form-group">
-          <label>Quantidade de palavras por rodada</label>
+          <label>Palavras por rodada</label>
           <select id="wordCount">
-            ${[5, 6, 7, 8, 10, 12, 15].map(count =>
-              `<option value="${count}">${count} palavras</option>`
+            ${[5, 6, 7, 8, 10, 12, 15].map(number =>
+              `<option>${number}</option>`
             ).join("")}
           </select>
         </div>
@@ -230,113 +187,68 @@ function renderSetup() {
     </div>
   `;
 
-  document.getElementById("confirmSetup").addEventListener("click", confirmSetup);
-  showScreen("setupScreen");
+  $("#confirmSetup").onclick = confirmSetup;
+  screen("setupScreen");
 }
 
 function confirmSetup() {
-  const players = [];
+  const players = [1, 2, 3, 4, 5]
+    .map(number => $("#player" + number).value.trim())
+    .filter(Boolean);
 
-  for (let i = 1; i <= 4; i++) {
-    const name = document.getElementById(`player${i}`).value.trim();
-
-    if (name) {
-      players.push({
-        name,
-        team: Number(document.getElementById(`team${i}`).value)
-      });
-    }
-  }
-
-  if (players.length < 2 || players.length > 4) {
-    alert("Cadastre pelo menos 2 e no máximo 4 participantes.");
+  if (players.length < 2 || players.length > 5) {
+    alert("Cadastre de 2 a 5 participantes.");
     return;
   }
 
-  const team1 = players.filter(player => player.team === 0);
-  const team2 = players.filter(player => player.team === 1);
-
-  if (!team1.length || !team2.length) {
-    alert("As duas equipes precisam ter pelo menos um participante.");
+  if (new Set(players.map(name => name.toLocaleLowerCase())).size !== players.length) {
+    alert("Use nomes diferentes para cada participante.");
     return;
   }
 
-  if (team1.length > 2 || team2.length > 2) {
-    alert("Cada equipe pode ter no máximo 2 participantes.");
+  if (state.game.id === "quem-e-mais" && players.length < 3) {
+    alert("Quem é Mais? precisa de pelo menos 3 participantes.");
     return;
   }
 
   state.players = players;
+  state.rounds = Number($("#roundCount").value);
 
-  state.teams = [
-    { name: "Equipe 1", players: team1.map(player => player.name) },
-    { name: "Equipe 2", players: team2.map(player => player.name) }
-  ];
+  state.settings = {
+    category: $("#category")?.value,
+    difficulty: $("#difficulty")?.value,
+    timerDuration: Number($("#timerDuration")?.value || 60),
+    wordCount: Number($("#wordCount")?.value || 8),
+    celebrityCategory: $("#celebrityCategory")?.value || "all"
+  };
 
-  state.rounds = Number(document.getElementById("roundCount").value);
-  state.settings = {};
-
-  if (document.getElementById("category")) {
-    state.settings.category = document.getElementById("category").value;
-    state.settings.difficulty = document.getElementById("difficulty").value;
-  }
-
-  if (document.getElementById("timerDuration")) {
-    state.settings.timerDuration = Number(
-      document.getElementById("timerDuration").value
-    );
-    state.settings.wordCount = Number(
-      document.getElementById("wordCount").value
-    );
-  }
-
-  renderConfirmation();
-}
-
-function renderConfirmation() {
-  document.getElementById("confirmationContent").innerHTML = `
+  $("#confirmationContent").innerHTML = `
     <div class="confirm-card">
-      <h3>${escapeHTML(state.selectedGame.name)}</h3>
-
-      ${state.teams.map(team => `
-        <p><strong>${team.name}:</strong>
-          ${team.players.map(escapeHTML).join(", ")}
-        </p>
-      `).join("")}
-
-      <p><strong>Rodadas:</strong> ${state.rounds}</p>
-
-      ${state.settings.category
-        ? `<p><strong>Categoria:</strong> ${escapeHTML(state.settings.category)}</p>`
-        : ""}
-
-      <button id="beginMatch" class="primary-button">
-        INICIAR PARTIDA
-      </button>
+      <h3>${esc(state.game.name)}</h3>
+      <p><b>Participantes:</b> ${players.map(esc).join(", ")}</p>
+      <p><b>Rodadas:</b> ${state.rounds}</p>
+      <button id="beginMatch" class="primary-button">INICIAR PARTIDA</button>
     </div>
   `;
 
-  document.getElementById("beginMatch").addEventListener("click", startMatch);
-  showScreen("confirmScreen");
+  $("#beginMatch").onclick = startMatch;
+  screen("confirmScreen");
 }
 
 function startMatch() {
+  clearInterval(state.timer);
+
+  state.scores = Object.fromEntries(state.players.map(player => [player, 0]));
   state.round = 1;
-  state.currentTeam = 0;
-  state.scores = [0, 0];
+  state.turn = 0;
+  state.usedCelebs = [];
   state.usedWords = [];
+  state.matchLog = [];
+  state.tiebreak = false;
+  state.tiePlayers = [];
 
+  screen("matchScreen");
   nextRound();
-  showScreen("matchScreen");
-}
-
-function renderScoreboard() {
-  document.getElementById("scoreboard").innerHTML = state.teams.map((team, index) => `
-    <div class="score-team">
-      ${team.name}
-      <span class="score-number">${state.scores[index]}</span>
-    </div>
-  `).join("");
 }
 
 function nextRound() {
@@ -347,420 +259,846 @@ function nextRound() {
     return;
   }
 
-  renderScoreboard();
+  board();
 
-  const id = state.selectedGame.id;
+  const id = state.game.id;
 
-  if (id === "quem-sou-eu") renderWhoAmI();
-  if (id === "palavra-com-dica") renderWordClues();
-  if (id === "altura-famosos") renderCelebrityGame("height");
-  if (id === "idade-famosos") renderCelebrityGame("age");
+  if (id === "quem-sou-eu") whoAmI();
+  else if (id === "palavra-com-dica") wordGame();
+  else if (id === "altura-famosos" || id === "idade-famosos") {
+    celebrityOrder(id === "altura-famosos" ? "height" : "age");
+  }
+  else if (id === "adivinha") adivinha();
+  else if (id === "chute") chute();
+  else if (id === "quem-e-mais") whoIsMore();
+  else if (id === "nota") nota();
 }
 
-function advanceRound() {
-  state.currentTeam = state.currentTeam === 0 ? 1 : 0;
+function advance() {
+  state.turn++;
 
-  if (state.currentTeam === 0) {
+  if (state.turn >= state.players.length) {
+    state.turn = 0;
     state.round++;
   }
 
   nextRound();
 }
 
-function renderWhoAmI() {
-  const category = state.settings.category;
-  let available = categoryWords[category];
+// QUEM SOU EU?
 
-  if (typeof available === "function") {
-    available = available();
-  }
+function whoAmI() {
+  const pool = categoryWords[state.settings.category] || generalWords;
 
-  available = available.filter(word => !state.usedWords.includes(word));
+  let available = pool.filter(word => !state.usedWords.includes(word));
 
   if (!available.length) {
     state.usedWords = [];
-    available = typeof categoryWords[category] === "function"
-      ? categoryWords[category]()
-      : categoryWords[category];
+    available = pool;
   }
 
-  const word = shuffle(available)[0];
+  const word = pick(available);
   state.usedWords.push(word);
 
-  document.getElementById("matchContent").innerHTML = `
-    <div class="match-card">
-      <p>Rodada ${state.round} de ${state.rounds}</p>
-      <h3>Vez de ${state.teams[state.currentTeam].name}</h3>
-      <p>Categoria: ${escapeHTML(category)}</p>
-      <p>Mostre a palavra aos participantes que darão as dicas.</p>
-      <button id="revealWord" class="primary-button">
-        REVELAR PALAVRA
-      </button>
-      <div id="wordArea"></div>
-    </div>
-  `;
+  const player = state.players[state.turn];
 
-  document.getElementById("revealWord").addEventListener("click", () => {
-    document.getElementById("wordArea").innerHTML = `
-      <div class="match-word">${escapeHTML(word)}</div>
-      <p>Esconda a tela de quem está tentando adivinhar.</p>
+  card(`
+    <p>Rodada ${state.round}/${state.rounds}</p>
+    <h3>Vez de ${esc(player)}</h3>
+    <p>Mostre a palavra aos outros participantes, sem deixar a pessoa da vez ver.</p>
+    <button id="reveal" class="primary-button">REVELAR PALAVRA</button>
+    <div id="secretWord"></div>
+  `);
+
+  $("#reveal").onclick = () => {
+    $("#secretWord").innerHTML = `
+      <div class="match-word">${esc(word)}</div>
+      <p>Quem está tentando adivinhar?</p>
       <div class="match-actions">
-        <button class="correct-button" id="whoCorrect">ACERTOU</button>
-        <button class="wrong-button" id="whoWrong">NÃO ACERTOU</button>
+        <button id="right" class="correct-button">ACERTOU (+1)</button>
+        <button id="wrong" class="wrong-button">NÃO ACERTOU</button>
       </div>
     `;
 
-    document.getElementById("whoCorrect").addEventListener("click", () => {
-      state.scores[state.currentTeam]++;
-      advanceRound();
-    });
+    $("#right").onclick = () => {
+      state.scores[player]++;
+      state.matchLog.push(`${player}: ${word} (acertou)`);
+      advance();
+    };
 
-    document.getElementById("whoWrong").addEventListener("click", advanceRound);
-  });
+    $("#wrong").onclick = () => {
+      state.matchLog.push(`${player}: ${word} (não acertou)`);
+      advance();
+    };
+  };
 }
 
-function renderWordClues() {
-  const selectedWords = shuffle(generalWords).slice(0, state.settings.wordCount);
+// PALAVRA COM DICA
+
+function wordGame() {
+  const player = state.players[state.turn];
+
+  let words = shuffle(
+    generalWords.filter(word => !state.usedWords.includes(word))
+  ).slice(0, state.settings.wordCount);
+
+  if (words.length < state.settings.wordCount) {
+    words = shuffle(generalWords).slice(0, state.settings.wordCount);
+  }
+
   let index = 0;
   let points = 0;
   let remaining = state.settings.timerDuration;
+  let skipped = [];
 
-  document.getElementById("matchContent").innerHTML = `
-    <div class="match-card">
-      <p>Rodada ${state.round} de ${state.rounds}</p>
-      <h3>${state.teams[state.currentTeam].name}</h3>
-      <div id="timer" class="timer">${remaining}</div>
-      <h2 id="clueWord" class="match-word"></h2>
-      <p id="wordProgress"></p>
+  const end = () => {
+    clearInterval(state.timer);
 
-      <div class="match-actions">
-        <button class="correct-button" id="clueCorrect">ACERTOU</button>
-        <button class="wrong-button" id="clueSkip">PULAR</button>
-      </div>
+    state.scores[player] += points;
+    state.matchLog.push(`${player}: ${points} acertos no Palavra com dica`);
 
-      <p id="cluePoints">Pontos: 0</p>
-    </div>
-  `;
+    card(`
+      <h2>Fim da rodada!</h2>
+      <p>${esc(player)} fez ${points} ponto(s).</p>
+      <button id="continue" class="primary-button">CONTINUAR</button>
+    `);
 
-  function showWord() {
-    if (index >= selectedWords.length) {
-      endClueRound();
-      return;
+    $("#continue").onclick = advance;
+  };
+
+  const draw = () => {
+    if (index >= words.length) {
+      if (skipped.length) {
+        words = skipped;
+        skipped = [];
+        index = 0;
+      } else {
+        end();
+        return;
+      }
     }
 
-    document.getElementById("clueWord").textContent = selectedWords[index];
-    document.getElementById("wordProgress").textContent =
-      `Palavra ${index + 1} de ${selectedWords.length}`;
-  }
+    $("#word").textContent = words[index];
+    $("#progress").textContent = `Palavra ${index + 1} de ${words.length}`;
+  };
 
-  function endClueRound() {
-    clearInterval(state.timer);
-    state.scores[state.currentTeam] += points;
-    renderScoreboard();
+  card(`
+    <p>Rodada ${state.round}/${state.rounds}</p>
+    <h3>${esc(player)}</h3>
+    <div id="timer" class="timer">${remaining}</div>
+    <h2 id="word" class="match-word"></h2>
+    <p id="progress"></p>
+    <div class="match-actions">
+      <button id="got" class="correct-button">ACERTOU</button>
+      <button id="skip" class="wrong-button">PULAR</button>
+    </div>
+    <p id="points">Pontos: 0</p>
+  `);
 
-    document.getElementById("matchContent").innerHTML = `
-      <div class="match-card">
-        <h2>Fim da rodada!</h2>
-        <p>Acertos: ${points}</p>
-        <button class="primary-button" id="finishClue">CONTINUAR</button>
-      </div>
-    `;
+  draw();
 
-    document.getElementById("finishClue").addEventListener("click", advanceRound);
-  }
-
-  document.getElementById("clueCorrect").addEventListener("click", () => {
+  $("#got").onclick = () => {
     points++;
+    state.usedWords.push(words[index]);
     index++;
-    document.getElementById("cluePoints").textContent = `Pontos: ${points}`;
-    showWord();
-  });
+    $("#points").textContent = `Pontos: ${points}`;
+    draw();
+  };
 
-  document.getElementById("clueSkip").addEventListener("click", () => {
+  $("#skip").onclick = () => {
+    skipped.push(words[index]);
     index++;
-    showWord();
-  });
-
-  showWord();
+    draw();
+  };
 
   state.timer = setInterval(() => {
     remaining--;
 
-    const timer = document.getElementById("timer");
+    const element = $("#timer");
 
-    if (!timer) {
+    if (!element) {
       clearInterval(state.timer);
       return;
     }
 
-    timer.textContent = remaining;
+    element.textContent = remaining;
 
     if (remaining <= 10) {
-      timer.classList.add("warning");
+      element.classList.add("warning");
+
+      if (remaining === 10) {
+        try {
+          const audio = new AudioContext();
+          const oscillator = audio.createOscillator();
+          const gain = audio.createGain();
+
+          oscillator.connect(gain);
+          gain.connect(audio.destination);
+          oscillator.frequency.value = 880;
+          gain.gain.value = 0.08;
+          oscillator.start();
+          oscillator.stop(audio.currentTime + 0.18);
+        } catch {}
+      }
     }
 
-    if (remaining <= 0) {
-      endClueRound();
-    }
+    if (remaining <= 0) end();
   }, 1000);
 }
 
-function renderCelebrityGame(mode) {
-  const amount = 10;
+// ALTURA E IDADE
 
-  const available = shuffle(celebrities.filter(person =>
-    person &&
-    person.name &&
-    Number.isFinite(Number(mode === "height" ? person.height : person.age))
-  )).slice(0, amount);
+function celebrityOrder(mode) {
+  const usedValues = new Set();
+  const category = state.settings.celebrityCategory || "all";
 
-  if (available.length < amount) {
-    document.getElementById("matchContent").innerHTML = `
-      <div class="match-card">
-        <p>Não há 10 famosos com dados suficientes cadastrados.</p>
-        <p>Confira a lista no arquivo data.js.</p>
-      </div>
-    `;
+  const pool = shuffle(
+    celebrities.filter(person =>
+      Number.isFinite(person[mode]) &&
+      (category === "all" || person.origin === category) &&
+      !state.usedCelebs.includes(person.name)
+    )
+  );
+
+  const chosen = [];
+
+  for (const person of pool) {
+    if (!usedValues.has(person[mode])) {
+      usedValues.add(person[mode]);
+      chosen.push(person);
+    }
+
+    if (chosen.length === 10) break;
+  }
+
+  if (chosen.length < 10) {
+    card(`
+      <p>Não há dados únicos suficientes para esta rodada.</p>
+      <button id="skipRound" class="primary-button">PULAR RODADA</button>
+    `);
+
+    $("#skipRound").onclick = advance;
     return;
   }
 
-  const correctOrder = [...available].sort((a, b) =>
-    mode === "height"
-      ? Number(b.height) - Number(a.height)
-      : Number(b.age) - Number(a.age)
-  );
+  state.usedCelebs.push(...chosen.map(person => person.name));
 
-  let ordered = shuffle(available);
+  let order = shuffle(chosen);
+  const correct = [...chosen].sort((a, b) => b[mode] - a[mode]);
+  const player = state.players[state.turn];
 
-  function renderList() {
-    document.getElementById("matchContent").innerHTML = `
-      <div class="match-card">
-        <p>Rodada ${state.round} de ${state.rounds}</p>
+  const draw = () => {
+    card(`
+      <p>Rodada ${state.round}/${state.rounds}</p>
+      <h3>Vez de ${esc(player)}</h3>
+      <p>Organize do ${mode === "height" ? "mais alto ao mais baixo" : "mais velho ao mais novo"}.</p>
 
-        <h3>
-          ${mode === "height"
-            ? "Organize do mais alto ao mais baixo"
-            : "Organize do mais velho ao mais novo"}
-        </h3>
-
-        <p>Use as setas para mudar a posição dos nomes.</p>
-
-        <ol id="celebrityList">
-          ${ordered.map((person, index) => `
-            <li class="celebrity-item">
-              <span>${escapeHTML(person.name)}</span>
-
-              <div class="order-buttons">
-                <button type="button" data-up="${index}"
-                  ${index === 0 ? "disabled" : ""}>▲</button>
-
-                <button type="button" data-down="${index}"
-                  ${index === ordered.length - 1 ? "disabled" : ""}>▼</button>
-              </div>
-            </li>
-          `).join("")}
-        </ol>
-
-        <button id="checkCelebrityOrder" class="primary-button">
-          CONFERIR ORDEM
-        </button>
+      <div id="orderList">
+        ${order.map((person, index) => `
+          <div class="player-row">
+            <span>${esc(person.name)}</span>
+            <span>
+              <button data-up="${index}" ${index === 0 ? "disabled" : ""}>↑</button>
+              <button data-down="${index}" ${index === 9 ? "disabled" : ""}>↓</button>
+            </span>
+          </div>
+        `).join("")}
       </div>
-    `;
 
-    document.querySelectorAll("[data-up]").forEach(button => {
-      button.addEventListener("click", () => {
+      <button id="checkOrder" class="primary-button">CONFERIR</button>
+      <div id="orderResult"></div>
+    `);
+
+    $$("[data-up]").forEach(button => {
+      button.onclick = () => {
         const index = Number(button.dataset.up);
-
-        if (index > 0) {
-          [ordered[index - 1], ordered[index]] =
-            [ordered[index], ordered[index - 1]];
-
-          renderList();
-        }
-      });
+        [order[index - 1], order[index]] = [order[index], order[index - 1]];
+        draw();
+      };
     });
 
-    document.querySelectorAll("[data-down]").forEach(button => {
-      button.addEventListener("click", () => {
+    $$("[data-down]").forEach(button => {
+      button.onclick = () => {
         const index = Number(button.dataset.down);
-
-        if (index < ordered.length - 1) {
-          [ordered[index + 1], ordered[index]] =
-            [ordered[index], ordered[index + 1]];
-
-          renderList();
-        }
-      });
+        [order[index + 1], order[index]] = [order[index], order[index + 1]];
+        draw();
+      };
     });
 
-    document.getElementById("checkCelebrityOrder")
-      .addEventListener("click", showResult);
-  }
+    $("#checkOrder").onclick = () => {
+      let points = 0;
 
-  function showResult() {
-    let points = 0;
+      const result = order.map((person, index) => {
+        const correctPosition = person.name === correct[index].name;
 
-    ordered.forEach((person, index) => {
-      if (person.name === correctOrder[index].name) {
-        points++;
-      }
-    });
+        if (correctPosition) points++;
 
-    state.scores[state.currentTeam] += points;
+        return `
+          <p>
+            ${index + 1}. ${esc(person.name)}
+            ${correctPosition ? "✓" : `✗ (${esc(correct[index].name)})`}
+            <small>
+              ${mode === "height" ? `${person.height} cm` : `${person.age} anos`}
+            </small>
+          </p>
+        `;
+      }).join("");
 
-    const unit = mode === "height" ? "cm" : "anos";
+      state.scores[player] += points;
+      state.matchLog.push(
+        `${player}: ${points}/10 no jogo de ${mode === "height" ? "altura" : "idade"}`
+      );
 
-    document.getElementById("matchContent").innerHTML = `
-      <div class="match-card">
-        <h2>Resultado da rodada!</h2>
-        <p>Você acertou ${points} de ${amount} posições.</p>
-        <h3>Ordem correta</h3>
+      $("#orderResult").innerHTML = `
+        <h3>${points}/10 pontos</h3>
+        ${result}
+        <button id="continueOrder" class="primary-button">CONTINUAR</button>
+      `;
 
-        <ol>
-          ${correctOrder.map(person => `
-            <li>
-              ${escapeHTML(person.name)}:
-              ${mode === "height" ? person.height : person.age} ${unit}
-            </li>
-          `).join("")}
-        </ol>
-
-        <button id="continueCelebrity" class="primary-button">
-          CONTINUAR
-        </button>
-      </div>
-    `;
-
-    renderScoreboard();
-
-    document.getElementById("continueCelebrity")
-      .addEventListener("click", advanceRound);
-  }
-
-  renderList();
-}
-
-function finishMatch() {
-  clearInterval(state.timer);
-
-  let winner = null;
-
-  if (state.scores[0] > state.scores[1]) {
-    winner = state.teams[0].name;
-  }
-
-  if (state.scores[1] > state.scores[0]) {
-    winner = state.teams[1].name;
-  }
-
-  const match = {
-    date: new Date().toLocaleString("pt-BR"),
-    game: state.selectedGame.name,
-    teams: state.teams.map(team => team.name),
-    scores: [...state.scores],
-    winner,
-    rounds: state.rounds
+      $("#continueOrder").onclick = advance;
+      $("#checkOrder").disabled = true;
+    };
   };
 
-  loadHistory();
-  state.matchHistory.push(match);
-  saveHistory();
+  draw();
+}
 
-  document.getElementById("resultContent").innerHTML = `
-    <div class="result-card">
-      <h2>🏆 Fim de jogo!</h2>
+// ADIVINHA
 
-      <p class="winner">
-        ${winner ? `${escapeHTML(winner)} venceu!` : "Empate!"}
-      </p>
+function adivinha() {
+  const player = state.players[state.turn];
 
-      <p>Equipe 1: ${state.scores[0]} pontos</p>
-      <p>Equipe 2: ${state.scores[1]} pontos</p>
+  let pool = adivinhaCards.filter(
+    item => !state.usedWords.includes(item.answer)
+  );
 
-      <button class="primary-button" id="playAgain">
-        JOGAR NOVAMENTE
-      </button>
+  if (!pool.length) pool = adivinhaCards;
 
-      <p>
-        <button class="secondary-button" id="goHome">
-          VOLTAR AO INÍCIO
-        </button>
-      </p>
+  const item = pick(pool);
 
-      <p>
-        <button class="secondary-button" id="viewHistory">
-          VER HISTÓRICO
-        </button>
-      </p>
+  state.usedWords.push(item.answer);
+  state.clueIndex = 0;
+  state.wrong = 0;
+
+  const draw = () => {
+    card(`
+      <p>Rodada ${state.round}/${state.rounds}</p>
+      <h3>Vez de ${esc(player)}</h3>
+      <p>Valor atual: <b>${Math.max(0, 10 - state.wrong)} pontos</b></p>
+
+      <div class="info-card">
+        <p><b>Pista ${state.clueIndex + 1}:</b> ${esc(item.clues[state.clueIndex])}</p>
+      </div>
+
+      <input id="guessAnswer" placeholder="Quem é?">
+
+      <div class="match-actions">
+        <button id="guessSubmit" class="primary-button">RESPONDER</button>
+        <button id="giveUp" class="wrong-button">DESISTIR</button>
+      </div>
+
+      <div id="guessFeedback"></div>
+    `);
+
+    $("#guessSubmit").onclick = () => {
+      const answer = $("#guessAnswer").value.trim().toLocaleLowerCase("pt-BR");
+
+      if (!answer) return;
+
+      if (answer === item.answer.toLocaleLowerCase("pt-BR")) {
+        const points = Math.max(0, 10 - state.wrong);
+
+        state.scores[player] += points;
+        state.matchLog.push(`${player}: ${item.answer}, ${points} pontos`);
+
+        card(`
+          <h2>Acertou!</h2>
+          <p>${esc(item.answer)}</p>
+          <p>Você ganhou ${points} ponto(s).</p>
+          <button id="nextA" class="primary-button">CONTINUAR</button>
+        `);
+
+        $("#nextA").onclick = advance;
+      } else {
+        state.wrong++;
+
+        if (state.wrong >= 10 || state.clueIndex >= item.clues.length - 1) {
+          $("#guessFeedback").innerHTML = `
+            <p>Não foi dessa vez. Resposta: <b>${esc(item.answer)}</b>. 0 pontos.</p>
+            <button id="nextA" class="primary-button">CONTINUAR</button>
+          `;
+
+          $("#nextA").onclick = advance;
+        } else {
+          state.clueIndex++;
+          draw();
+        }
+      }
+    };
+
+    $("#giveUp").onclick = () => {
+      state.matchLog.push(`${player}: não descobriu ${item.answer}`);
+
+      card(`
+        <h2>Resposta: ${esc(item.answer)}</h2>
+        <button id="nextA" class="primary-button">CONTINUAR</button>
+      `);
+
+      $("#nextA").onclick = advance;
+    };
+  };
+
+  draw();
+}
+
+// JOGO DO CHUTE
+// Todos respondem uma vez por rodada. Só depois os palpites são revelados.
+
+function chute() {
+  const question = pick(guessQuestions);
+  state.submissions = {};
+
+  let index = 0;
+
+  const ask = () => {
+    if (index >= state.players.length) {
+      const rows = Object.entries(state.submissions)
+        .map(([name, value]) => ({
+          name,
+          value,
+          difference: Math.abs(Number(value) - question.a)
+        }))
+        .sort((a, b) => a.difference - b.difference);
+
+      const winners = rows.filter(
+        row => row.difference === rows[0].difference
+      );
+
+      winners.forEach(winner => state.scores[winner.name]++);
+
+      state.matchLog.push(
+        `Jogo do Chute: ${winners.map(w => w.name).join(", ")} venceu a rodada.`
+      );
+
+      card(`
+        <h3>${esc(question.q)}</h3>
+        <h2>Resposta: ${question.a} ${esc(question.u)}</h2>
+
+        ${rows.map(row => `
+          <p>
+            ${esc(row.name)}: ${esc(row.value)} ${esc(question.u)}
+            ${row.difference === rows[0].difference ? "🏆" : ""}
+          </p>
+        `).join("")}
+
+        <p>${winners.map(winner => esc(winner.name)).join(", ")} ganhou(aram) 1 ponto.</p>
+        <button id="nextGuess" class="primary-button">CONTINUAR</button>
+      `);
+
+      $("#nextGuess").onclick = () => {
+        state.round++;
+        state.turn = 0;
+        nextRound();
+      };
+
+      return;
+    }
+
+    const player = state.players[index];
+
+    card(`
+      <p>Rodada ${state.round}/${state.rounds}</p>
+      <p>${esc(question.q)}</p>
+      <h3>Palpite de ${esc(player)}</h3>
+      <input id="numberGuess" type="number" step="any" placeholder="Seu palpite">
+      <button id="sendGuess" class="primary-button">ENVIAR PALPITE</button>
+      <p>Os palpites ficam escondidos até todos responderem.</p>
+    `);
+
+    $("#sendGuess").onclick = () => {
+      const value = $("#numberGuess").value;
+
+      if (value === "") {
+        alert("Digite um número.");
+        return;
+      }
+
+      state.submissions[player] = value;
+      index++;
+      ask();
+    };
+  };
+
+  ask();
+}
+
+// QUEM É MAIS?
+// A votação acontece uma vez por participante, sem mostrar os votos.
+
+function whoIsMore() {
+  if (state.turn === 0) {
+    state.votes = {};
+    state.secret = pick(moreQuestions);
+  }
+
+  const player = state.players[state.turn];
+  const eligible = state.players.filter(name => name !== player);
+
+  card(`
+    <p>Rodada ${state.round}/${state.rounds}</p>
+    <h3>${esc(state.secret)}</h3>
+    <p>Voto secreto de ${esc(player)}:</p>
+
+    ${eligible.map(name => `
+      <button class="game-card" data-vote="${esc(name)}">${esc(name)}</button>
+    `).join("")}
+
+    <p>Não revele seu voto aos outros.</p>
+  `);
+
+  $$("[data-vote]").forEach(button => {
+    button.onclick = () => {
+      state.votes[player] = button.dataset.vote;
+      state.turn++;
+
+      if (state.turn < state.players.length) {
+        nextRound();
+        return;
+      }
+
+      const counts = Object.fromEntries(
+        state.players.map(name => [name, 0])
+      );
+
+      Object.values(state.votes).forEach(name => counts[name]++);
+
+      const max = Math.max(...Object.values(counts));
+      const losers = Object.keys(counts).filter(name => counts[name] === max);
+
+      losers.forEach(name => state.scores[name]--);
+
+      state.matchLog.push(
+        `Quem é Mais?: ${losers.join(", ")} recebeu(ram) mais votos.`
+      );
+
+      card(`
+        <h3>${esc(state.secret)}</h3>
+
+        ${Object.entries(counts).map(([name, count]) => `
+          <p>${esc(name)}: ${count} voto(s)</p>
+        `).join("")}
+
+        <p>Perdeu a rodada: ${losers.map(esc).join(", ")}.</p>
+        <button id="nextVote" class="primary-button">CONTINUAR</button>
+      `);
+
+      $("#nextVote").onclick = () => {
+        state.turn = 0;
+        state.round++;
+        nextRound();
+      };
+    };
+  });
+}
+
+// JOGO DA NOTA
+
+function nota() {
+  const asker = state.players[state.turn];
+  const recipient = state.players[(state.turn + 1) % state.players.length];
+  const rating = Math.floor(Math.random() * 11);
+
+  card(`
+    <p>Rodada ${state.round}/${state.rounds}</p>
+    <h3>${esc(recipient)}, veja sua nota em segredo.</h3>
+    <p>Entregue o celular para ${esc(recipient)}.</p>
+    <button id="showRating" class="primary-button">VER NOTA</button>
+    <div id="ratingArea"></div>
+  `);
+
+  $("#showRating").onclick = () => {
+    $("#ratingArea").innerHTML = `
+      <h1 class="match-word">${rating}/10</h1>
+      <p>Não deixe ${esc(asker)} ver. Passe o celular de volta.</p>
+      <button id="readyGuess" class="primary-button">PRONTO</button>
+    `;
+
+    $("#readyGuess").onclick = () => {
+      card(`
+        <h3>${esc(asker)}, faça perguntas e tente adivinhar a nota de ${esc(recipient)}.</h3>
+        <p>Qual nota você acha que recebeu?</p>
+        <input id="ratingGuess" type="number" min="0" max="10">
+        <button id="checkRating" class="primary-button">CONFERIR</button>
+      `);
+
+      $("#checkRating").onclick = () => {
+        const input = $("#ratingGuess").value;
+
+        if (input === "" || Number(input) < 0 || Number(input) > 10) {
+          alert("Digite uma nota entre 0 e 10.");
+          return;
+        }
+
+        const value = Number(input);
+        const correct = value === rating;
+
+        if (correct) state.scores[asker]++;
+
+        state.matchLog.push(
+          `${asker} tentou adivinhar a nota de ${recipient}: ${rating}/10.`
+        );
+
+        card(`
+          <h2>A nota era ${rating}/10</h2>
+          <p>${correct ? "Acertou! +1 ponto." : "Não acertou."}</p>
+          <button id="nextRating" class="primary-button">CONTINUAR</button>
+        `);
+
+        $("#nextRating").onclick = advance;
+      };
+    };
+  };
+}
+
+// DESEMPATE
+// Mantém o placar original e usa uma partida curta de Adivinha entre empatados.
+
+function startTiebreak(tiedPlayers) {
+  state.originalPlayers = [...state.players];
+  state.originalScores = { ...state.scores };
+  state.originalGame = state.game;
+  state.originalRounds = state.rounds;
+
+  state.tiePlayers = [...tiedPlayers];
+  state.tieScores = Object.fromEntries(tiedPlayers.map(name => [name, 0]));
+
+  state.players = [...tiedPlayers];
+  state.scores = { ...state.tieScores };
+  state.game = {
+    id: "adivinha",
+    name: "Desempate: Adivinha"
+  };
+
+  state.round = 1;
+  state.rounds = 1;
+  state.turn = 0;
+  state.tiebreak = true;
+  state.usedWords = [];
+
+  card(`
+    <h2>Rodada de desempate!</h2>
+    <p>Participantes: ${tiedPlayers.map(esc).join(", ")}</p>
+    <p>Cada pessoa terá uma rodada de Adivinha.</p>
+    <button id="tieStart" class="primary-button">COMEÇAR DESEMPATE</button>
+  `);
+
+  $("#tieStart").onclick = nextRound;
+}
+
+function finishTiebreak() {
+  const tieRanking = Object.entries(state.scores)
+    .sort((a, b) => b[1] - a[1]);
+
+  const best = tieRanking[0][1];
+  const winners = tieRanking
+    .filter(entry => entry[1] === best)
+    .map(entry => entry[0]);
+
+  state.players = [...state.originalPlayers];
+  state.scores = { ...state.originalScores };
+  state.game = state.originalGame;
+  state.rounds = state.originalRounds;
+  state.tiebreak = false;
+
+  // Se o desempate também terminar empatado, os jogadores dividem a vitória.
+  // O placar original é preservado.
+
+  finishMatch(winners);
+}
+
+function finishMatch(tiebreakWinners = null) {
+  clearInterval(state.timer);
+
+  if (state.tiebreak) {
+    finishTiebreak();
+    return;
+  }
+
+  const ranked = Object.entries(state.scores)
+    .sort((a, b) => b[1] - a[1]);
+
+  const topScore = ranked[0][1];
+  const tied = ranked.filter(entry => entry[1] === topScore);
+
+  if (!tiebreakWinners && tied.length > 1) {
+    const tiedPlayers = tied.map(entry => entry[0]);
+
+    card(`
+      <h2>Empate!</h2>
+      <p>Desempate entre ${tiedPlayers.map(esc).join(", ")}.</p>
+      <button id="tieStart" class="primary-button">INICIAR DESEMPATE</button>
+    `);
+
+    $("#tieStart").onclick = () => startTiebreak(tiedPlayers);
+    return;
+  }
+
+  const winners = tiebreakWinners ||
+    ranked.filter(entry => entry[1] === topScore).map(entry => entry[0]);
+
+  const winnerText = winners.join(" e ");
+
+  const record = {
+    date: new Date().toLocaleString("pt-BR"),
+    game: state.game.name,
+    players: ranked.map(([name, score]) => ({ name, score })),
+    winner: winnerText,
+    rounds: state.originalRounds || state.rounds,
+    log: state.matchLog
+  };
+
+  state.history.push(record);
+  save();
+
+  $("#resultContent").innerHTML = `
+    <div class="info-card">
+      <h2>Fim de jogo!</h2>
+      <h1>🏆 ${winners.map(esc).join(" e ")}</h1>
+      <p>${winners.length > 1 ? "Vencedores da partida" : "Vencedor(a) da partida"}</p>
+      <h3>Placar final</h3>
+
+      ${ranked.map(([name, score]) => `
+        <p>${esc(name)}: ${score} ponto(s)</p>
+      `).join("")}
+
+      <button id="playAgain" class="primary-button">NOVA PARTIDA</button>
+      <button id="goHome" class="secondary-button">INÍCIO</button>
     </div>
   `;
 
-  document.getElementById("playAgain").addEventListener("click", renderSetup);
+  $("#playAgain").onclick = () => {
+    state.tiebreak = false;
+    renderGames();
+    screen("gamesScreen");
+  };
 
-  document.getElementById("goHome").addEventListener("click", () => {
-    showScreen("homeScreen");
-  });
+  $("#goHome").onclick = () => {
+    state.tiebreak = false;
+    screen("homeScreen");
+  };
 
-  document.getElementById("viewHistory").addEventListener("click", renderHistory);
-
-  showScreen("resultScreen");
+  screen("resultScreen");
 }
+
+// HISTÓRICO E RANKING
 
 function renderHistory() {
-  loadHistory();
+  const historyElement = $("#historyContent");
+  const ranking = {};
 
-  const container = document.getElementById("historyContent");
+  state.history.forEach(match => {
+    match.players.forEach(player => {
+      if (!ranking[player.name]) {
+        ranking[player.name] = {
+          wins: 0,
+          points: 0,
+          games: 0
+        };
+      }
 
-  if (!state.matchHistory.length) {
-    container.innerHTML = `
-      <p class="empty-message">Nenhuma partida registrada ainda.</p>
-    `;
-  } else {
-    container.innerHTML = state.matchHistory.slice().reverse().map((match, index) => `
-      <div class="history-card">
-        <strong>${escapeHTML(match.game)}</strong>
-        <span>${escapeHTML(match.date)}</span>
-        <span>Equipe 1: ${match.scores[0]} pontos</span>
-        <span>Equipe 2: ${match.scores[1]} pontos</span>
-        <span>Vencedor: ${match.winner ? escapeHTML(match.winner) : "Empate"}</span>
+      ranking[player.name].points += Number(player.score) || 0;
+      ranking[player.name].games++;
 
-        <button class="secondary-button"
-          data-delete="${state.matchHistory.length - 1 - index}">
-          Excluir partida
-        </button>
-      </div>
-    `).join("");
-
-    container.querySelectorAll("[data-delete]").forEach(button => {
-      button.addEventListener("click", () => {
-        if (confirm("Deseja excluir esta partida?")) {
-          state.matchHistory.splice(Number(button.dataset.delete), 1);
-          saveHistory();
-          renderHistory();
-        }
-      });
+      if (
+        match.winner === player.name ||
+        match.winner?.split(" e ").includes(player.name)
+      ) {
+        ranking[player.name].wins++;
+      }
     });
-  }
+  });
 
-  showScreen("historyScreen");
+  const ranks = Object.entries(ranking).sort(
+    (a, b) =>
+      b[1].wins - a[1].wins ||
+      b[1].points - a[1].points
+  );
+
+  historyElement.innerHTML = `
+    <div class="info-card">
+      <h3>🏆 Ranking geral</h3>
+
+      ${ranks.length
+        ? ranks.map(([name, values], index) => `
+          <p>
+            ${index + 1}. <b>${esc(name)}</b>
+            · ${values.wins} vitória(s)
+            · ${values.points} ponto(s)
+          </p>
+        `).join("")
+        : "<p>O ranking aparecerá depois da primeira partida.</p>"
+      }
+
+      ${state.history.length ? `
+        <button id="resetHistory" class="wrong-button">
+          APAGAR TODO O HISTÓRICO
+        </button>
+      ` : ""}
+    </div>
+  ` + (
+    state.history.length
+      ? state.history.slice().reverse().map((match, index) => `
+        <div class="info-card">
+          <h3>${esc(match.game)}</h3>
+          <p>${esc(match.date)}</p>
+          <p>Vencedor(es): <b>${esc(match.winner)}</b></p>
+
+          ${match.players.map(player => `
+            <p>${esc(player.name)}: ${player.score}</p>
+          `).join("")}
+
+          <button class="wrong-button" data-delete="${state.history.length - 1 - index}">
+            EXCLUIR
+          </button>
+        </div>
+      `).join("")
+      : "<p>Nenhuma partida salva ainda.</p>"
+  );
+
+  $$("[data-delete]").forEach(button => {
+    button.onclick = () => {
+      if (confirm("Excluir esta partida do histórico?")) {
+        state.history.splice(Number(button.dataset.delete), 1);
+        save();
+        renderHistory();
+      }
+    };
+  });
+
+  $("#resetHistory")?.addEventListener("click", () => {
+    if (confirm("Tem certeza de que deseja apagar todo o histórico e ranking?")) {
+      state.history = [];
+      save();
+      renderHistory();
+    }
+  });
 }
 
-document.getElementById("playButton").addEventListener("click", () => {
-  renderGames();
-  showScreen("gamesScreen");
+// NAVEGAÇÃO
+
+$("#playButton").onclick = () => screen("gamesScreen");
+$("#homeButton").onclick = () => screen("homeScreen");
+
+$("#historyButton").onclick = () => {
+  renderHistory();
+  screen("historyScreen");
+};
+
+$$("[data-screen]").forEach(button => {
+  button.onclick = () => screen(button.dataset.screen);
 });
 
-document.getElementById("homeButton").addEventListener("click", () => {
-  showScreen("homeScreen");
-});
+// INICIALIZAÇÃO
 
-document.getElementById("historyButton").addEventListener("click", renderHistory);
-
-document.querySelectorAll(".back-button").forEach(button => {
-  button.addEventListener("click", () => {
-    showScreen(button.dataset.screen);
-  });
-});
-
-loadHistory();
+load();
 renderGames();
