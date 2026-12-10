@@ -1,0 +1,21 @@
+
+{
+  "name": "Jogos de Viagem",
+  "short_name": "Jogos",
+  "description": "Jogos divertidos para jogar em grupo durante viagens.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFD83D",
+  "theme_color": "#FFD83D",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

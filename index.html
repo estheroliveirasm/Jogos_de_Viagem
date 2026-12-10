@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFD83D">
+  <meta name="description" content="Jogos divertidos para jogar em grupo.">
+  <title>Jogos de Viagem</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+</head>
+<body>
+  <header class="topbar">
+    <button id="homeButton" class="logo-button">🐈‍⬛ Jogos de Viagem</button>
+    <button id="historyButton" class="history-button">Histórico</button>
+  </header>
+
+  <main id="app">
+    <section id="homeScreen" class="screen active">
+      <div class="home-content">
+        <div class="home-label">A DIVERSÃO VAI COMEÇAR</div>
+        <h1>JOGOS DE<br><span>VIAGEM</span></h1>
+        <div class="mascot">
+          <img src="assets/icon.png" alt="Mascote gato preto">
+        </div>
+        <p>Desafie seus amigos. Descubra quem sabe mais!</p>
+        <button id="playButton" class="primary-button">JOGAR <span>→</span></button>
+      </div>
+      <div class="home-decoration decoration-one"></div>
+      <div class="home-decoration decoration-two"></div>
+    </section>
+
+    <section id="gamesScreen" class="screen">
+      <h2>Escolha seu jogo</h2>
+      <p class="section-subtitle">Quatro desafios para testar a galera.</p>
+      <div id="gamesList" class="games-list"></div>
+    </section>
+
+    <section id="gameInfoScreen" class="screen">
+      <button class="back-button" data-screen="gamesScreen">← Voltar</button>
+      <div id="gameInfo"></div>
+    </section>
+
+    <section id="setupScreen" class="screen">
+      <button class="back-button" data-screen="gamesScreen">← Voltar</button>
+      <h2>Configurar partida</h2>
+      <div id="setupContent"></div>
+    </section>
+
+    <section id="confirmScreen" class="screen">
+      <h2>Confira a partida</h2>
+      <div id="confirmationContent"></div>
+    </section>
+
+    <section id="matchScreen" class="screen">
+      <div id="scoreboard" class="scoreboard"></div>
+      <div id="matchContent"></div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div id="resultContent"></div>
+    </section>
+
+    <section id="historyScreen" class="screen">
+      <button class="back-button" data-screen="homeScreen">← Início</button>
+      <h2>Histórico de partidas</h2>
+      <div id="historyContent"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(error => console.error("Erro ao registrar aplicativo:", error));
+      });
+    }
+  </script>
+</body>
+</html>
