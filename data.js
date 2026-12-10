@@ -160,35 +160,117 @@ const characters = [
 "Barbie (Barbie)","Ken (Barbie)","Edward Cullen (Crepúsculo)","Bella Swan (Crepúsculo)","Regina George (Meninas Malvadas)"
 ];
 
+
 const generalWords = [
 "Abacaxi","Bicicleta","Cachorro","Chocolate","Elefante","Futebol","Girafa","Hospital","Microfone","Montanha","Professor","Relógio","Violão",
 "Avião","Praia","Escada","Sorvete","Travesseiro","Chuveiro","Borboleta","Mochila","Pipoca","Elevador","Dinossauro","Geladeira","Semáforo",
 "Canguru","Picolé","Guarda-chuva","Biblioteca","Aspirador","Dentista","Fantasma","Pirata","Espelho","Cafeteira","Patinete","Almofada",
-"Panqueca","Micro-ondas","Escorregador","Satélite","Labirinto","Formigueiro","Carrossel","Televisão","Teclado","Janela","Chave","Carteira",
+"Panqueca","Micro-ondas","Escorregador","Labirinto","Carrossel","Televisão","Teclado","Janela","Chave","Carteira",
 "Passaporte","Escova","Toalha","Sabonete","Shampoo","Mala","Ônibus","Trem","Navio","Helicóptero","Foguete","Vulcão","Deserto","Floresta",
-"Cachoeira","Ilha","Continente","Oceano","Arco-íris","Tempestade","Neve","Granizo","Trovão","Relâmpago","Sombra","Lanterna","Vela","Isqueiro",
-"Tesoura","Martelo","Parafuso","Prego","Furadeira","Trena","Capacete","Caderno","Caneta","Borracha","Régua","Livro","Revista","Jornal",
-"Museu","Teatro","Estádio","Restaurante","Padaria","Farmácia","Supermercado","Aeroporto","Rodoviária","Hotel","Piscina","Academia","Parque",
-"Zoológico","Aquário","Fazenda","Celeiro","Galinheiro","Colmeia","Teia de aranha","Pinguim","Golfinho","Polvo","Tartaruga","Crocodilo",
+"Cachoeira","Ilha","Oceano","Arco-íris","Tempestade","Neve","Trovão","Relâmpago","Sombra","Lanterna","Vela","Isqueiro",
+"Tesoura","Martelo","Parafuso","Prego","Furadeira","Capacete","Caderno","Caneta","Borracha","Régua","Livro","Revista","Jornal",
+"Museu","Teatro","Estádio","Restaurante","Padaria","Farmácia","Supermercado","Aeroporto","Hotel","Piscina","Academia","Parque",
+"Zoológico","Aquário","Fazenda","Galinheiro","Pinguim","Golfinho","Polvo","Tartaruga","Crocodilo",
 "Rinoceronte","Hipopótamo","Avestruz","Camelo","Morcego","Coruja","Pavão","Flamingo","Cervo","Raposa","Lobo","Urso","Panda","Coala","Leão",
-"Tigre","Onça","Leopardo","Zebra","Camaleão","Iguana","Salamandra","Tubarão","Baleia","Orca","Foca","Leão-marinho","Cavalo-marinho",
-"Estrela-do-mar","Água-viva","Caranguejo","Lagosta","Camarão","Lula","Sardinha","Salmão","Atum","Piranha","Jacaré","Sapo","Rã","Cobra",
-"Jiboia","Cascavel","Águia","Falcão","Beija-flor","Tucano","Papagaio","Arara","Pato","Ganso","Cisne","Galinha","Galo","Peru","Porco",
-"Ovelha","Cabra","Vaca","Boi","Burro","Jumento","Cavalo","Gato","Hamster","Coelho","Porquinho-da-índia","Furão","Esquilo","Castor","Lontra",
-"Texugo","Guaxinim","Chimpanzé","Gorila","Orangotango","Macaco-prego","Babuíno","Suricato","Lêmure","Tamanduá","Tatu","Preguiça","Capivara",
-"Anta","Quati","Gambá","Coiote","Hiena","Chacal","Dromedário","Búfalo","Bisão","Alce","Rena"
+"Tigre","Onça","Leopardo","Zebra","Camaleão","Iguana","Tubarão","Baleia","Orca","Foca","Jacaré","Sapo","Rã","Cobra",
+"Águia","Falcão","Beija-flor","Tucano","Papagaio","Arara","Pato","Ganso","Cisne","Galinha","Galo","Peru","Porco",
+"Ovelha","Cabra","Vaca","Boi","Burro","Cavalo","Gato","Hamster","Coelho","Esquilo","Macaco","Gorila","Tamanduá","Tatu","Preguiça","Capivara",
+"Abajur","Aliança","Anel","Ar condicionado","Balde","Batom","Bola","Boneca","Brinquedo","Cadeira","Cama","Camiseta",
+"Chinelo","Colher","Computador","Controle remoto","Copo","Cortina","Dente","Escorredor","Faca","Fone de ouvido",
+"Garfo","Garrafa","Gaveta","Guarda-roupa","Lápis","Liquidificador","Lixeira","Maquiagem","Mesa","Óculos","Panela",
+"Prato","Sapato","Sofá","Telefone","Tênis","Vassoura","Ventilador","Violino","Batom","Bateria","Bolo","Brigadeiro",
+"Cebola","Hambúrguer","Pizza","Batata frita","Cachorro-quente","Pastel","Pão","Queijo","Melancia","Banana","Uva",
+"Churrasco","Sorvete","Refrigerante","Suco","Café","Leite","Macarrão","Arroz","Feijão","Pudim"
 ];
 
 const categoryWords = {
-"Famosos": celebrities.map(p=>p.name),
-"Música": ["Evidências","Show","Violão","Bateria","Microfone","Sertanejo","Rock","Pagode","Piano","Karaokê","Festival","Cantor","Banda","Guitarra","Compositor","Djavan","Marisa Monte","Liniker","MPB","Samba","Forró","Funk","Rap","Ópera","Musical","Disco","Vinil","Fone de ouvido","Partitura","Maestro","Coral","Turnê","Palco","Refrão","Álbum","Single","Playlist"],
-"Cinema": ["Titanic","Shrek","Harry Potter","Toy Story","Vingadores","Filme de terror","Comédia","Desenho animado","Cinema","Diretor","Oscar","Série","Novela","Animação","Barbie","Crepúsculo","Matrix","Avatar","Jurassic Park","Frozen","Procurando Nemo","Monstros S.A.","Jogos Vorazes","Star Wars","Piratas do Caribe","Meninas Malvadas","O Diabo Veste Prada","Diário de uma Paixão","Forrest Gump","Interestelar"],
+"Famosos": celebrities.map(p => p.name),
+
+"Música": [
+"Evidências","Show","Violão","Bateria","Microfone","Sertanejo","Rock","Pagode","Piano","Karaokê",
+"Festival","Cantor","Banda","Guitarra","Compositor","Djavan","Marisa Monte","Liniker","MPB","Samba",
+"Forró","Funk","Rap","Ópera","Musical","Disco","Vinil","Fone de ouvido","Maestro","Coral",
+"Turnê","Palco","Refrão","Álbum","Playlist","Microfone","Dança","Clipe","Fã","Bailarina",
+"Baile","Ritmo","Gravadora","Cantora","Dueto","Bateria","Festival de música","Rock nacional"
+],
+
+"Cinema": [
+"Titanic","Shrek","Harry Potter","Toy Story","Vingadores","Filme de terror","Comédia","Desenho animado",
+"Cinema","Diretor","Oscar","Série","Novela","Animação","Barbie","Crepúsculo","Matrix","Avatar",
+"Jurassic Park","Frozen","Procurando Nemo","Monstros S.A.","Jogos Vorazes","Star Wars",
+"Piratas do Caribe","Meninas Malvadas","O Diabo Veste Prada","Diário de uma Paixão",
+"Forrest Gump","Interestelar","Homem-Aranha","Batman","Superman","Rei Leão",
+"Madagascar","Meu Malvado Favorito","Divertida Mente","Enrolados","Cinderela",
+"Branca de Neve","A Pequena Sereia","Mulan","Encanto","Carros","Ratatouille",
+"Kung Fu Panda","Missão Impossível","Velozes e Furiosos","Esqueceram de Mim"
+],
+
 "Personagens": characters,
-"Profissões": ["Médico","Professor","Bombeiro","Advogado","Engenheiro","Dentista","Cozinheiro","Piloto","Veterinário","Policial","Arquiteto","Jornalista","Programador","Psicólogo","Enfermeiro","Ator","Atriz","Cantor","Cantora","Dançarino","Fotógrafo","Motorista","Mecânico","Eletricista","Encanador","Pedreiro","Cientista","Astronauta","Juiz","Promotor","Delegado","Influenciador","Youtuber","Atleta","Treinador","Farmacêutico","Nutricionista","Designer"],
-"Animais": generalWords.filter(w=>["Cachorro","Elefante","Girafa","Borboleta","Canguru","Pinguim","Golfinho","Polvo","Tartaruga","Crocodilo","Rinoceronte","Hipopótamo","Avestruz","Camelo","Morcego","Coruja","Pavão","Flamingo","Cervo","Raposa","Lobo","Urso","Panda","Coala","Leão","Tigre","Onça","Leopardo","Zebra","Camaleão","Iguana","Salamandra","Tubarão","Baleia","Orca","Foca","Jacaré","Sapo","Rã","Cobra","Jiboia","Cascavel","Águia","Falcão","Tucano","Papagaio","Arara","Capivara","Anta","Tatu","Preguiça"].includes(w)),
-"Objetos": generalWords.filter(w=>!["Cachorro","Elefante","Girafa","Borboleta","Canguru","Pinguim","Golfinho","Polvo","Tartaruga","Crocodilo","Rinoceronte","Hipopótamo","Avestruz","Camelo","Morcego","Coruja","Pavão","Flamingo","Cervo","Raposa","Lobo","Urso","Panda","Coala","Leão","Tigre","Onça","Leopardo","Zebra","Camaleão","Iguana","Salamandra","Tubarão","Baleia","Orca","Foca","Jacaré","Sapo","Rã","Cobra","Jiboia","Cascavel","Águia","Falcão","Tucano","Papagaio","Arara","Capivara","Anta","Tatu","Preguiça"].includes(w)),
-"Lugares": ["Brasil","Argentina","Chile","Uruguai","Paraguai","Peru","Colômbia","México","Canadá","Estados Unidos","Portugal","Espanha","França","Itália","Alemanha","Japão","China","Coreia do Sul","Austrália","Egito","África do Sul","Torres","Florianópolis","Porto Alegre","São Paulo","Rio de Janeiro","Brasília","Curitiba","Salvador","Recife","Fortaleza","Buenos Aires","Montevidéu","Paris","Londres","Roma","Nova York","Tóquio","Lisboa","Barcelona","Madrid","Dubai","Machu Picchu","Disney","Praia","Aeroporto","Shopping","Hospital","Escola","Universidade","Museu","Estádio","Restaurante"],
-"Esportes": ["Futebol","Vôlei","Tênis","Natação","Basquete","Surfe","Ginástica","Judô","Corrida","Skate","Fórmula 1","Ginástica artística","Handebol","Rugby","Golfe","Boxe","MMA","Ciclismo","Atletismo","Esgrima","Hipismo","Canoagem","Remo","Badminton","Beisebol","Futebol americano","Patinação","Escalada"]
+
+"Profissões": [
+"Médico","Professor","Bombeiro","Advogado","Engenheiro","Dentista","Cozinheiro",
+"Piloto","Veterinário","Policial","Arquiteto","Jornalista","Programador","Psicólogo",
+"Enfermeiro","Ator","Atriz","Cantor","Cantora","Dançarino","Fotógrafo","Motorista",
+"Mecânico","Eletricista","Encanador","Pedreiro","Cientista","Astronauta","Juiz",
+"Delegado","Influenciador","Youtuber","Atleta","Treinador","Farmacêutico",
+"Nutricionista","Designer","Garçom","Padeiro","Cabeleireiro","Maquiador",
+"Modelo","Jogador de futebol","Pintor","Veterinário","Carteiro","Faxineiro",
+"Entregador","Segurança","Professor de dança","Apresentador","Mágico"
+],
+
+"Animais": [
+"Cachorro","Gato","Elefante","Girafa","Borboleta","Canguru","Pinguim","Golfinho",
+"Polvo","Tartaruga","Crocodilo","Rinoceronte","Hipopótamo","Avestruz","Camelo",
+"Morcego","Coruja","Pavão","Flamingo","Cervo","Raposa","Lobo","Urso","Panda",
+"Coala","Leão","Tigre","Onça","Leopardo","Zebra","Camaleão","Iguana","Tubarão",
+"Baleia","Orca","Foca","Jacaré","Sapo","Rã","Cobra","Águia","Falcão","Tucano",
+"Papagaio","Arara","Pato","Ganso","Galinha","Galo","Porco","Ovelha","Cabra",
+"Vaca","Cavalo","Burro","Coelho","Hamster","Esquilo","Macaco","Gorila",
+"Capivara","Tatu","Preguiça","Tamanduá","Pavão","Abelha","Formiga","Aranha",
+"Joaninha","Mosquito","Rato","Pombo","Pica-pau","Caracol","Minhoca","Lagartixa",
+"Porquinho-da-índia","Lontra","Suricato","Lhama","Pônei","Cisne","Peru",
+"Peixe","Cavalo-marinho","Caranguejo","Lagosta","Camarão","Água-viva"
+],
+
+"Objetos": [
+"Abajur","Aliança","Anel","Aspirador","Balde","Batom","Bola","Boneca",
+"Brinquedo","Cadeira","Cama","Camiseta","Chinelo","Colher","Computador",
+"Controle remoto","Copo","Cortina","Escova","Espelho","Faca","Fone de ouvido",
+"Garfo","Garrafa","Gaveta","Guarda-chuva","Guarda-roupa","Lápis","Liquidificador",
+"Lixeira","Mala","Maquiagem","Martelo","Mesa","Microfone","Mochila","Óculos",
+"Panela","Pente","Pincel","Pipoca","Prato","Relógio","Sapato","Sofá","Telefone",
+"Televisão","Tênis","Tesoura","Travesseiro","Vassoura","Ventilador","Violão",
+"Violino","Xícara","Chave","Carteira","Capacete","Lanterna","Bicicleta",
+"Patinete","Skate","Bateria","Carregador","Ferro de passar","Impressora",
+"Teclado","Mouse","Ferro de passar roupa","Toalha","Sabonete","Perfume",
+"Desodorante","Escorredor","Varal","Cesto","Bandeja","Panela de pressão"
+],
+
+"Lugares": [
+"Brasil","Argentina","Chile","Uruguai","Paraguai","Peru","Colômbia","México",
+"Canadá","Estados Unidos","Portugal","Espanha","França","Itália","Alemanha",
+"Japão","China","Coreia do Sul","Austrália","Egito","Torres","Florianópolis",
+"Porto Alegre","São Paulo","Rio de Janeiro","Brasília","Curitiba","Salvador",
+"Recife","Fortaleza","Buenos Aires","Montevidéu","Paris","Londres","Roma",
+"Nova York","Tóquio","Lisboa","Barcelona","Madrid","Dubai","Disney","Praia",
+"Aeroporto","Shopping","Hospital","Escola","Universidade","Museu","Estádio",
+"Restaurante","Supermercado","Padaria","Parque","Zoológico","Fazenda",
+"Piscina","Academia","Cinema","Teatro","Igreja","Praça","Montanha",
+"Cachoeira","Ilha","Floresta","Deserto","Hotel","Circo","Castelo",
+"Parque de diversões","Rodoviária","Estação de trem","Shopping center",
+"Campo de futebol","Sala de aula","Quarto","Cozinha","Banheiro"
+],
+
+"Esportes": [
+"Futebol","Vôlei","Tênis","Natação","Basquete","Surfe","Ginástica","Judô",
+"Corrida","Skate","Fórmula 1","Handebol","Rugby","Golfe","Boxe","MMA",
+"Ciclismo","Atletismo","Esgrima","Hipismo","Canoagem","Remo","Badminton",
+"Beisebol","Futebol americano","Patinação","Escalada","Dança","Pular corda",
+"Boliche","Sinuca","Tênis de mesa","Salto em altura","Salto em distância",
+"Arremesso de peso","Luta livre","Polo aquático","Vôlei de praia",
+"Patinação no gelo","Crossfit","Musculação","Pescaria","Caminhada",
+"Maratona","Parkour","Capoeira","Ballet","Xadrez"
+]
 };
 
 const adivinhaCards = [
@@ -205,7 +287,80 @@ const adivinhaCards = [
 {answer:"Barbie",clues:["Sou uma personagem ligada a brinquedos.","Já tive muitas profissões e versões.","Meu filme live-action foi lançado em 2023."]},
 {answer:"Shrek",clues:["Sou protagonista de uma animação.","Moro em um pântano.","Sou um ogro verde."]},
 {answer:"Darth Vader",clues:["Sou um vilão de ficção científica.","Uso uma armadura preta e uma máscara.","Sou pai de Luke Skywalker."]},
-{answer:"Chandler Bing (Friends)",clues:["Sou personagem de uma sitcom.","Sou conhecido pelo sarcasmo.","Meu grupo de amigos se reúne no Central Perk."]}
+{answer:"Chandler Bing (Friends)",clues:["Sou personagem de uma sitcom.","Sou conhecido pelo sarcasmo.","Meu grupo de amigos se reúne no Central Perk."]},
+
+{answer:"Ivete Sangalo",clues:["Sou uma cantora brasileira.","Sou muito associada ao Carnaval da Bahia.","Uma das minhas músicas famosas é Festa."]},
+{answer:"Marília Mendonça",clues:["Sou uma cantora brasileira.","Fiquei conhecida como Rainha da Sofrência.","Uma das minhas músicas famosas é Infiel."]},
+{answer:"Ludmilla",clues:["Sou uma cantora brasileira.","Já cantei funk, pagode e pop.","Tenho um projeto musical chamado Numanice."]},
+{answer:"Marisa Monte",clues:["Sou uma cantora brasileira.","Faço parte dos Tribalistas.","Uma das minhas músicas famosas é Ainda Bem."]},
+{answer:"Alceu Valença",clues:["Sou cantor e compositor brasileiro.","Tenho forte ligação com a música nordestina.","Uma das minhas músicas famosas é Anunciação."]},
+{answer:"Xuxa",clues:["Sou uma apresentadora brasileira.","Fiquei muito conhecida pelo público infantil.","Meu programa tinha paquitas e nave espacial."]},
+{answer:"Silvio Santos",clues:["Sou uma personalidade da televisão brasileira.","Fiquei conhecido por apresentar programas de auditório.","Minha frase famosa era 'Quem quer dinheiro?'"]},
+{answer:"Whindersson Nunes",clues:["Sou um humorista brasileiro.","Comecei minha carreira fazendo vídeos na internet.","Também já fiz apresentações de stand-up."]},
+{answer:"Virginia Fonseca",clues:["Sou uma influenciadora brasileira.","Tenho uma marca de cosméticos.","Sou conhecida por vídeos e transmissões ao vivo."]},
+{answer:"Felipe Neto",clues:["Sou um criador de conteúdo brasileiro.","Fiquei famoso com vídeos de humor e opinião.","Tenho um irmão chamado Luccas."]},
+{answer:"Sabrina Sato",clues:["Sou uma apresentadora brasileira.","Fiquei conhecida após participar de um reality show.","Sou muito lembrada por meus looks de Carnaval."]},
+{answer:"Gisele Bündchen",clues:["Sou brasileira.","Trabalhei com grandes marcas internacionais.","Sou uma das modelos mais famosas do mundo."]},
+
+{answer:"Finn Hudson (Glee)",clues:["Sou personagem de uma série musical.","Tenho uma relação complicada com o futebol e a música.","Sou interpretado por Cory Monteith."]},
+{answer:"Kurt Hummel (Glee)",clues:["Sou personagem de uma série musical.","Tenho muito interesse por moda.","Sou interpretado por Chris Colfer."]},
+{answer:"Blaine Anderson (Glee)",clues:["Sou personagem de uma série musical.","Fiz parte dos Dalton Warblers.","Tenho um relacionamento com Kurt."]},
+{answer:"Mercedes Jones (Glee)",clues:["Sou personagem de uma série musical.","Tenho uma voz poderosa.","Sou conhecida por cantar músicas de soul e R&B."]},
+{answer:"Quinn Fabray (Glee)",clues:["Sou personagem de uma série musical.","No início da série, sou líder de torcida.","Minha história envolve uma gravidez inesperada."]},
+{answer:"Sue Sylvester (Glee)",clues:["Sou personagem de uma série musical.","Sou treinadora de líderes de torcida.","Tenho uma rivalidade com Will Schuester."]},
+{answer:"Britney S. Pierce (Glee)",clues:["Sou personagem de uma série musical.","Sou líder de torcida.","Meu nome lembra uma famosa cantora pop."]},
+{answer:"Tina Cohen-Chang (Glee)",clues:["Sou personagem de uma série musical.","Faço parte do coral da escola McKinley.","Tenho um estilo alternativo no início da série."]},
+
+{answer:"Monica Geller (Friends)",clues:["Sou personagem de uma sitcom.","Sou muito organizada e competitiva.","Trabalho como chef de cozinha."]},
+{answer:"Joey Tribbiani (Friends)",clues:["Sou personagem de uma sitcom.","Sou ator e adoro comida.","Minha frase mais conhecida é 'How you doin?'"]},
+{answer:"Ross Geller (Friends)",clues:["Sou personagem de uma sitcom.","Sou paleontólogo.","Tenho um relacionamento cheio de idas e vindas com Rachel."]},
+{answer:"Rachel Green (Friends)",clues:["Sou personagem de uma sitcom.","Comecei trabalhando em uma cafeteria.","Tenho um relacionamento marcante com Ross."]},
+{answer:"Phoebe Buffay (Friends)",clues:["Sou personagem de uma sitcom.","Sou cantora e compositora.","Minha música mais conhecida fala de um gato fedido."]},
+{answer:"Eleven (Stranger Things)",clues:["Sou uma personagem de uma série de ficção científica.","Tenho poderes especiais.","Sou conhecida por gostar de waffles."]},
+{answer:"Dustin Henderson (Stranger Things)",clues:["Sou personagem de uma série.","Faço parte de um grupo de amigos que enfrenta criaturas estranhas.","Tenho um boné muito característico."]},
+{answer:"Barney Stinson (How I Met Your Mother)",clues:["Sou personagem de uma sitcom.","Uso ternos com frequência.","Minha frase famosa é 'Legendary'."]},
+{answer:"Michael Scott (The Office)",clues:["Sou personagem de uma série de comédia.","Sou gerente de uma empresa de papel.","Sou conhecido por minhas atitudes constrangedoras."]},
+{answer:"Meredith Grey (Grey's Anatomy)",clues:["Sou protagonista de uma série médica.","Trabalho em um hospital de Seattle.","Sou filha de uma cirurgiã famosa."]},
+{answer:"Cristina Yang (Grey's Anatomy)",clues:["Sou personagem de uma série médica.","Sou extremamente dedicada à cirurgia.","Tenho uma amizade muito forte com Meredith."]},
+{answer:"Derek Shepherd (Grey's Anatomy)",clues:["Sou personagem de uma série médica.","Sou neurocirurgião.","Sou conhecido como McDreamy."]},
+{answer:"Miranda Bailey (Grey's Anatomy)",clues:["Sou personagem de uma série médica.","Sou uma cirurgiã muito respeitada.","Os internos me chamam de Nazi no início da série."]},
+
+{answer:"Homem-Aranha",clues:["Sou um super-herói.","Tenho habilidades relacionadas a aranhas.","Minha identidade é Peter Parker."]},
+{answer:"Batman",clues:["Sou um super-herói sem poderes especiais.","Moro em Gotham City.","Tenho um mordomo chamado Alfred."]},
+{answer:"Mulher-Maravilha",clues:["Sou uma super-heroína.","Tenho origem amazona.","Uso um laço da verdade."]},
+{answer:"Hulk",clues:["Sou um super-herói.","Fico mais forte quando estou com raiva.","Tenho a pele verde."]},
+{answer:"Elsa (Frozen)",clues:["Sou uma personagem de animação.","Tenho poderes relacionados ao gelo.","Minha música mais famosa é Livre Estou."]},
+{answer:"Stitch",clues:["Sou um personagem de animação.","Sou um experimento alienígena.","Minha melhor amiga é Lilo."]},
+{answer:"Mickey Mouse",clues:["Sou um personagem muito famoso.","Tenho duas orelhas redondas.","Sou o mascote mais conhecido da Disney."]},
+{answer:"Bob Esponja",clues:["Sou um personagem de desenho animado.","Trabalho em um restaurante.","Moro em um abacaxi no fundo do mar."]},
+{answer:"Patrick Estrela",clues:["Sou personagem de desenho animado.","Sou melhor amigo de Bob Esponja.","Sou uma estrela-do-mar rosa."]},
+{answer:"Pikachu",clues:["Sou um personagem japonês.","Tenho poderes elétricos.","Sou o companheiro mais famoso de Ash."]},
+{answer:"Scooby-Doo",clues:["Sou um personagem de desenho animado.","Faço parte de um grupo que resolve mistérios.","Sou um cachorro que adora biscoitos."]},
+{answer:"Peppa Pig",clues:["Sou protagonista de um desenho infantil.","Tenho um irmão chamado George.","Sou uma porquinha."]},
+{answer:"Coringa",clues:["Sou um vilão de histórias em quadrinhos.","Tenho uma risada característica.","Sou o principal inimigo do Batman."]},
+{answer:"Cruella de Vil",clues:["Sou uma vilã da Disney.","Tenho uma paixão por casacos de pele.","Meu cabelo é metade branco e metade preto."]},
+
+{answer:"Leonardo DiCaprio",clues:["Sou um ator norte-americano.","Já ganhei um Oscar.","Interpretei Jack no filme Titanic."]},
+{answer:"Brad Pitt",clues:["Sou um ator norte-americano.","Participei de filmes como Clube da Luta e Troia.","Já fui casado com Angelina Jolie."]},
+{answer:"Jennifer Aniston",clues:["Sou uma atriz norte-americana.","Fiquei famosa por uma sitcom.","Interpretei Rachel em Friends."]},
+{answer:"Adam Sandler",clues:["Sou um ator e humorista.","Protagonizei várias comédias.","Atuei em Como Se Fosse a Primeira Vez."]},
+{answer:"Jim Carrey",clues:["Sou um ator e comediante.","Tenho expressões faciais muito marcantes.","Atuei em O Máskara e O Grinch."]},
+{answer:"Meryl Streep",clues:["Sou uma atriz muito premiada.","Atuei em O Diabo Veste Prada.","Interpretei Miranda Priestly."]},
+{answer:"Margot Robbie",clues:["Sou uma atriz australiana.","Interpretei uma famosa boneca no cinema.","Também participei de Esquadrão Suicida."]},
+{answer:"Ryan Reynolds",clues:["Sou um ator canadense.","Sou conhecido por meu humor e ironia.","Interpretei Deadpool."]},
+{answer:"Tom Holland",clues:["Sou um ator britânico.","Interpretei um super-herói da Marvel.","Fiquei conhecido como Homem-Aranha."]},
+{answer:"Zendaya",clues:["Sou uma atriz e cantora.","Atuei em Euphoria.","Também interpretei MJ nos filmes do Homem-Aranha."]},
+
+{answer:"Cristiano Ronaldo",clues:["Sou um jogador de futebol português.","Joguei no Real Madrid e no Manchester United.","Minha comemoração famosa é o 'Siuuu'."]},
+{answer:"Lionel Messi",clues:["Sou um jogador de futebol argentino.","Ganhei a Copa do Mundo de 2022.","Joguei muitos anos no Barcelona."]},
+{answer:"Vini Jr.",clues:["Sou um jogador de futebol brasileiro.","Jogo no Real Madrid.","Sou conhecido por minha velocidade e dribles."]},
+{answer:"Marta",clues:["Sou uma jogadora de futebol brasileira.","Sou considerada uma das maiores da história do futebol feminino.","Tenho seis prêmios de melhor jogadora do mundo."]},
+{answer:"Michael Jackson",clues:["Sou um cantor norte-americano.","Sou conhecido como Rei do Pop.","Fiquei famoso por dançar o moonwalk."]},
+{answer:"Madonna",clues:["Sou uma cantora norte-americana.","Sou conhecida como Rainha do Pop.","Uma das minhas músicas famosas é Like a Virgin."]},
+{answer:"Lady Gaga",clues:["Sou uma cantora e atriz.","Tenho looks muito extravagantes.","Lancei músicas como Bad Romance e Poker Face."]},
+{answer:"Ariana Grande",clues:["Sou uma cantora norte-americana.","Comecei minha carreira atuando em uma série da Nickelodeon.","Sou conhecida por minha voz e meu rabo de cavalo alto."]},
+{answer:"Justin Bieber",clues:["Sou um cantor canadense.","Fiquei famoso ainda adolescente.","Uma das minhas primeiras músicas foi Baby."]},
+{answer:"Shakira",clues:["Sou uma cantora colombiana.","Sou conhecida por minha dança e pelo movimento dos quadris.","Cantei Waka Waka na Copa do Mundo de 2010."]}
 ];
 
 const guessQuestions = [
@@ -228,46 +383,209 @@ const guessQuestions = [
 {q:"Quantas patas tem uma aranha?",a:8,u:"patas"},
 {q:"Quantos estados tem o Brasil?",a:26,u:"estados"},
 {q:"Quantas casas tem um tabuleiro de xadrez?",a:64,u:"casas"},
-{q:"Quantos segundos tem uma hora?",a:3600,u:"segundos"}
+{q:"Quantos segundos tem uma hora?",a:3600,u:"segundos"},
+
+{q:"Quantos dias tem um ano comum?",a:365,u:"dias"},
+{q:"Quantos meses tem um ano?",a:12,u:"meses"},
+{q:"Quantas horas tem uma semana?",a:168,u:"horas"},
+{q:"Quantos minutos tem uma hora?",a:60,u:"minutos"},
+{q:"Quantos segundos tem um minuto?",a:60,u:"segundos"},
+{q:"Quantos lados tem um octógono?",a:8,u:"lados"},
+{q:"Quantos lados tem um triângulo?",a:3,u:"lados"},
+{q:"Quantos jogadores tem um time de vôlei em quadra?",a:6,u:"jogadores"},
+{q:"Quantos jogadores tem um time de basquete em quadra?",a:5,u:"jogadores"},
+{q:"Quantas cores tem o arco-íris tradicionalmente?",a:7,u:"cores"},
+{q:"Quantas notas musicais existem na escala tradicional?",a:7,u:"notas"},
+{q:"Quantos anéis tem o símbolo das Olimpíadas?",a:5,u:"anéis"},
+{q:"Quantas pernas tem uma centopeia?",a:100,u:"pernas"},
+{q:"Quantos corações tem um polvo?",a:3,u:"corações"},
+{q:"Quantos olhos tem uma abelha?",a:5,u:"olhos"},
+{q:"Quantas vidas dizem que um gato tem?",a:7,u:"vidas"},
+{q:"Quantos continentes existem no modelo de seis continentes usado no Brasil?",a:6,u:"continentes"},
+{q:"Quantas regiões tem o Brasil?",a:5,u:"regiões"},
+{q:"Quantos estados tem a região Sul do Brasil?",a:3,u:"estados"},
+{q:"Quantas letras tem o alfabeto português?",a:26,u:"letras"},
+
+{q:"Qual é a temperatura de congelamento da água em graus Celsius?",a:0,u:"graus"},
+{q:"Qual é a temperatura de ebulição da água ao nível do mar em graus Celsius?",a:100,u:"graus"},
+{q:"Quantos metros tem um quilômetro?",a:1000,u:"metros"},
+{q:"Quantos centímetros tem um metro?",a:100,u:"centímetros"},
+{q:"Quantos milímetros tem um centímetro?",a:10,u:"milímetros"},
+{q:"Quantos litros tem um metro cúbico?",a:1000,u:"litros"},
+{q:"Quantos meses tem um semestre?",a:6,u:"meses"},
+{q:"Quantos anos tem uma década?",a:10,u:"anos"},
+{q:"Quantos anos tem um milênio?",a:1000,u:"anos"},
+{q:"Quantos dias tem uma semana?",a:7,u:"dias"},
+
+{q:"Quantos jogadores formam uma equipe de futebol de salão em quadra?",a:5,u:"jogadores"},
+{q:"Quantas casas tem um tabuleiro de damas tradicional?",a:64,u:"casas"},
+{q:"Quantas peças cada jogador começa tendo no xadrez?",a:16,u:"peças"},
+{q:"Quantos pontos vale uma cesta de lance livre no basquete?",a:1,u:"ponto"},
+{q:"Quantos sets precisa vencer um jogador em uma partida de tênis melhor de três sets?",a:2,u:"sets"},
+{q:"Quantos buracos tem um campo de golfe tradicional?",a:18,u:"buracos"},
+{q:"Quantos jogadores tem um time de handebol em quadra, incluindo o goleiro?",a:7,u:"jogadores"},
+{q:"Quantos minutos dura uma partida oficial de futebol, sem acréscimos?",a:90,u:"minutos"},
+
+{q:"Quantos dentes de leite uma criança costuma ter?",a:20,u:"dentes"},
+{q:"Quantos estômagos tem uma vaca?",a:4,u:"compartimentos"},
+{q:"Quantas patas tem uma formiga?",a:6,u:"patas"},
+{q:"Quantas asas tem uma borboleta?",a:4,u:"asas"},
+{q:"Quantos braços tem um polvo?",a:8,u:"braços"},
+{q:"Quantos pescoços tem uma girafa?",a:1,u:"pescoço"},
+{q:"Quantos olhos tem uma aranha normalmente?",a:8,u:"olhos"},
+{q:"Quantos dentes tem um tubarão em uma fileira, aproximadamente?",a:50,u:"dentes"},
+{q:"Quantos dedos temos nas duas mãos?",a:10,u:"dedos"},
+{q:"Quantos dedos temos nos dois pés?",a:10,u:"dedos"},
+
+{q:"Quantos filmes compõem a trilogia original de O Senhor dos Anéis?",a:3,u:"filmes"},
+{q:"Quantos filmes existem na saga original de Star Wars, episódios I a IX?",a:9,u:"filmes"},
+{q:"Quantos integrantes tinha o grupo musical One Direction?",a:5,u:"integrantes"},
+{q:"Quantos integrantes tinha o grupo musical Spice Girls?",a:5,u:"integrantes"},
+{q:"Quantas temporadas tem Friends?",a:10,u:"temporadas"},
+{q:"Quantas temporadas tem a série Breaking Bad?",a:5,u:"temporadas"},
+{q:"Quantos filmes tem a franquia Toy Story até o quarto filme?",a:4,u:"filmes"},
+{q:"Quantas casas de Hogwarts existem?",a:4,u:"casas"},
+{q:"Quantos anões acompanham Branca de Neve?",a:7,u:"anões"},
+{q:"Quantos integrantes formam o grupo principal de Scooby-Doo, contando o cachorro?",a:5,u:"integrantes"},
+
+{q:"Quantos países existem na América do Sul?",a:12,u:"países"},
+{q:"Quantos estados tem os Estados Unidos?",a:50,u:"estados"},
+{q:"Quantos países formam o Reino Unido?",a:4,u:"países"},
+{q:"Quantos fusos horários oficiais o Brasil possui?",a:4,u:"fusos"},
+{q:"Quantas estrelas tem a bandeira do Brasil?",a:27,u:"estrelas"},
+{q:"Quantas estrelas tem a bandeira dos Estados Unidos?",a:50,u:"estrelas"},
+{q:"Quantas faixas tem a bandeira do Brasil?",a:0,u:"faixas"},
+{q:"Quantas letras tem a palavra 'abacaxi'?",a:7,u:"letras"},
+{q:"Quantas letras tem a palavra 'computador'?",a:10,u:"letras"},
+{q:"Quantos lados tem um dado comum?",a:6,u:"lados"},
+
+{q:"Quantos litros de água aproximadamente cabem em uma caixa de 1.000 litros?",a:1000,u:"litros"},
+{q:"Quantos metros tem uma quadra de basquete oficial da NBA de comprimento?",a:28.65,u:"metros"},
+{q:"Quantos quilômetros aproximadamente a Terra tem de circunferência na linha do Equador?",a:40075,u:"km"},
+{q:"Quantos quilômetros a luz percorre em um segundo, aproximadamente?",a:300000,u:"km"},
+{q:"Quantos minutos dura um episódio de sitcom tradicional, sem comerciais?",a:22,u:"minutos"},
+{q:"Quantos dias tem o mês de fevereiro em um ano bissexto?",a:29,u:"dias"},
+{q:"Quantos anos dura uma graduação de Medicina no Brasil?",a:6,u:"anos"},
+{q:"Quantos meses dura uma gestação humana, aproximadamente?",a:9,u:"meses"},
+{q:"Quantos litros tem uma garrafa de refrigerante de 2 litros?",a:2,u:"litros"},
+{q:"Quantos metros tem uma pista oficial de atletismo em uma volta?",a:400,u:"metros"}
 ];
 
 const moreQuestions = [
-"Quem é mais provável de rir em um momento sério?","Quem é mais dramático?","Quem é mais provável de ficar famoso?",
-"Quem é mais organizado?","Quem é mais atrasado?","Quem é mais provável de dormir durante um filme?",
-"Quem é mais competitivo?","Quem é mais provável de esquecer o próprio aniversário?","Quem é mais engraçado?",
-"Quem é mais teimoso?","Quem é mais provável de gastar todo o dinheiro em uma viagem?","Quem é mais corajoso?",
-"Quem é mais provável de mandar mensagem para a pessoa errada?","Quem é mais vaidoso?","Quem é mais provável de sobreviver em uma ilha deserta?",
-"Quem é mais fofoqueiro?","Quem é mais provável de virar influencer?","Quem é mais indeciso?",
-"Quem é mais provável de adotar vários animais?","Quem é mais aventureiro?","Quem é mais provável de se perder usando GPS?",
-"Quem é mais paciente?","Quem é mais provável de chorar em um filme?","Quem é mais pão-duro?",
-"Quem é mais provável de começar uma dança do nada?","Quem é mais sincero?","Quem é mais provável de esquecer onde estacionou?",
-"Quem é mais sortudo?","Quem é mais provável de falar dormindo?","Quem é mais festeiro?"
+"Quem é mais provável de rir em um momento sério?",
+"Quem é mais dramático?",
+"Quem é mais provável de ficar famoso?",
+"Quem é mais organizado?",
+"Quem é mais atrasado?",
+"Quem é mais provável de dormir durante um filme?",
+"Quem é mais competitivo?",
+"Quem é mais provável de esquecer o próprio aniversário?",
+"Quem é mais engraçado?",
+"Quem é mais teimoso?",
+"Quem é mais provável de gastar todo o dinheiro em uma viagem?",
+"Quem é mais corajoso?",
+"Quem é mais provável de mandar mensagem para a pessoa errada?",
+"Quem é mais vaidoso?",
+"Quem é mais provável de sobreviver em uma ilha deserta?",
+"Quem é mais fofoqueiro?",
+"Quem é mais provável de virar influencer?",
+"Quem é mais indeciso?",
+"Quem é mais provável de adotar vários animais?",
+"Quem é mais aventureiro?",
+"Quem é mais provável de se perder usando GPS?",
+"Quem é mais paciente?",
+"Quem é mais provável de chorar em um filme?",
+"Quem é mais pão-duro?",
+"Quem é mais provável de começar uma dança do nada?",
+"Quem é mais sincero?",
+"Quem é mais provável de esquecer onde estacionou?",
+"Quem é mais sortudo?",
+"Quem é mais provável de falar dormindo?",
+"Quem é mais festeiro?",
+
+"Quem é mais provável de ficar rico?",
+"Quem é mais provável de participar de um reality show?",
+"Quem é mais provável de casar primeiro?",
+"Quem é mais provável de ficar solteiro para sempre?",
+"Quem é mais provável de viajar sem planejar nada?",
+"Quem é mais provável de esquecer o celular em algum lugar?",
+"Quem é mais provável de gastar horas escolhendo uma roupa?",
+"Quem é mais provável de chegar atrasado até no próprio casamento?",
+"Quem é mais provável de virar meme?",
+"Quem é mais provável de fazer amizade com um desconhecido?",
+"Quem é mais provável de falar demais e se arrepender?",
+"Quem é mais provável de inventar uma desculpa para não sair?",
+"Quem é mais provável de dormir em qualquer lugar?",
+"Quem é mais provável de passar vergonha em público?",
+"Quem é mais provável de conhecer uma celebridade?",
+"Quem é mais provável de ganhar na loteria e sumir?",
+"Quem é mais provável de esquecer uma conversa inteira?",
+"Quem é mais provável de comprar algo que não precisa?",
+"Quem é mais provável de fazer uma tatuagem por impulso?",
+"Quem é mais provável de mudar completamente de visual?",
+
+"Quem é mais provável de stalkear alguém nas redes sociais?",
+"Quem é mais provável de voltar com o ex?",
+"Quem é mais provável de se apaixonar à primeira vista?",
+"Quem é mais provável de mandar indireta?",
+"Quem é mais provável de ter um crush secreto?",
+"Quem é mais provável de demorar para responder mensagens?",
+"Quem é mais provável de mandar mensagem depois de beber?",
+"Quem é mais provável de se apaixonar por um personagem fictício?",
+"Quem é mais provável de ter dois relacionamentos ao mesmo tempo?",
+"Quem é mais provável de se casar com alguém famoso?",
+
+"Quem é mais provável de sobreviver em um apocalipse zumbi?",
+"Quem é mais provável de ser preso por uma confusão boba?",
+"Quem é mais provável de esquecer o caminho de casa?",
+"Quem é mais provável de comer a comida de outra pessoa?",
+"Quem é mais provável de contar um segredo sem querer?",
+"Quem é mais provável de rir até passar mal?",
+"Quem é mais provável de discutir com um desconhecido?",
+"Quem é mais provável de fazer uma loucura por diversão?",
+"Quem é mais provável de virar chefe de uma empresa?",
+"Quem é mais provável de ficar famoso por um motivo absurdo?",
+"Quem é mais provável de passar um dia inteiro sem sair da cama?",
+"Quem é mais provável de cantar alto sem saber a letra?",
+"Quem é mais provável de gastar todo o salário na primeira semana?",
+"Quem é mais provável de esquecer o nome de alguém logo depois de conhecer?",
+"Quem é mais provável de fazer uma viagem de última hora?",
+"Quem é mais provável de começar uma discussão por causa de um jogo?",
+"Quem é mais provável de ter uma coleção estranha?",
+"Quem é mais provável de fazer amizade com um animal?",
+"Quem é mais provável de virar detetive por causa de uma fofoca?",
+"Quem é mais provável de ser o primeiro a ir embora de uma festa?"
 ];
 
+
 generalWords.push(
-  "Abajur","Aquecedor","Binóculo","Bússola","Calculadora","Câmera","Canguru",
-  "Carregador","Churrasqueira","Cofre","Concha","Controle remoto","Cortina",
-  "Despertador","Dominó","Drone","Enxada","Escafandro","Espantalho","Estetoscópio",
-  "Extintor","Ferro de passar","Fliperama","Flauta","Fone de ouvido","Frigideira",
-  "Funil","Gaiola","Gangorra","Gaveta","Gramofone","Guindaste","Impressora",
-  "Jangada","Jarra","Lareira","Liquidificador","Lousa","Luneta","Mangueira",
-  "Megafone","Moinho","Mola","Navalha","Óculos","Paraquedas","Parquímetro",
-  "Pedágio","Peneira","Periscópio","Peteca","Pião","Pincel","Pipa","Pistola de água",
-  "Prancha","Projetor","Quebra-cabeça","Raquete","Rede","Sanfona","Serrote",
-  "Skate","Soprador","Tambor","Termômetro","Trampolim","Triciclo","Trilho",
-  "Trompete","Ukelele","Urna","Varal","Vassoura","Ventilador","Vitrola",
-  "Xilofone","Zíper","Ametista","Diamante","Esmeralda","Safira","Âncora",
-  "Bandeira","Balança","Binóculo","Bule","Castiçal","Catraca","Cúpula",
-  "Dicionário","Escultura","Fóssil","Globo terrestre","Harpa","Incenso",
-  "Jaqueta","Kimono","Lupa","Máscara","Medalha","Mochila escolar",
-  "Panela de pressão","Patins","Pêndulo","Pochete","Robô","Roda-gigante",
-  "Sino","Troféu","Veleiro","Violoncelo","Zabumba","Bumerangue",
-  "Caleidoscópio","Catapulta","Dinamite","Engrenagem","Foguete espacial",
-  "Ímã","Lança","Mastro","Parafuso","Roldana","Telescópio","Turbina",
-  "Aeroporto","Acampamento","Biblioteca","Cemitério","Castelo","Caverna",
-  "Farol","Mosteiro","Observatório","Planetário","Porto","Ponte","Túnel",
-  "Estação de trem","Estação espacial","Desfiladeiro","Glaciar","Vulcão",
-  "Pântano","Oásis","Arquipélago","Península","Baía","Geleira"
+  "Abajur","Aquecedor","Binóculo","Bússola","Calculadora","Câmera",
+  "Carregador","Churrasqueira","Cofre","Concha","Controle remoto",
+  "Cortina","Despertador","Dominó","Drone","Enxada","Espantalho",
+  "Estetoscópio","Extintor","Ferro de passar","Fliperama","Flauta",
+  "Fone de ouvido","Frigideira","Funil","Gaiola","Gangorra","Gaveta",
+  "Guindaste","Impressora","Jangada","Jarra","Lareira","Liquidificador",
+  "Lousa","Mangueira","Megafone","Moinho","Mola","Navalha","Paraquedas",
+  "Pedágio","Peneira","Peteca","Pião","Pincel","Pipa","Pistola de água",
+  "Prancha","Projetor","Quebra-cabeça","Raquete","Rede","Sanfona",
+  "Serrote","Skate","Tambor","Termômetro","Trampolim","Triciclo",
+  "Trompete","Urna","Varal","Vitrola","Xilofone","Zíper",
+  "Ametista","Diamante","Esmeralda","Safira","Âncora","Bandeira",
+  "Balança","Bule","Castiçal","Catraca","Dicionário","Escultura",
+  "Fóssil","Globo terrestre","Harpa","Incenso","Jaqueta","Kimono",
+  "Lupa","Máscara","Medalha","Panela de pressão","Patins","Pêndulo",
+  "Pochete","Robô","Roda-gigante","Sino","Troféu","Veleiro",
+  "Violoncelo","Bumerangue","Ímã","Engrenagem","Telescópio",
+  "Aeroporto","Acampamento","Cemitério","Castelo","Caverna","Farol",
+  "Observatório","Planetário","Porto","Ponte","Túnel","Estação de trem",
+  "Estação espacial","Vulcão","Pântano","Oásis","Praça","Circo",
+  "Floresta tropical","Cachoeira","Deserto","Cachoeira congelada",
+  "Montanha-russa","Campo de futebol","Parque aquático","Ilha deserta",
+  "Cabana","Mina de ouro","Navio pirata","Pista de corrida",
+  "Posto de gasolina","Delegacia","Quartel","Salão de beleza",
+  "Loja de brinquedos","Restaurante","Sorveteria","Hospital veterinário",
+  "Elevador panorâmico","Casa na árvore","Pista de skate",
+  "Estúdio de gravação","Parque de diversões"
 );
 
 adivinhaCards.push(
@@ -623,14 +941,44 @@ adivinhaCards.push(
     ]
   },
   {
-    answer:"Wandinha Addams (Wandinha)",
+    answer:"Vandinha Addams (Vandinha)",
     clues:[
       "Sou uma personagem de uma família bastante peculiar.",
       "Tenho uma personalidade sombria e sarcástica.",
       "Estudo na Escola Nunca Mais.",
       "Sou interpretada por Jenna Ortega."
     ]
-  }
+  },
+{answer:"Ivete Sangalo",clues:["Sou uma cantora brasileira.","Sou muito associada ao Carnaval.","Já fui vocalista de uma banda de axé.","Uma das minhas músicas famosas é Festa."]},
+{answer:"Marília Mendonça",clues:["Sou uma cantora brasileira.","Fiquei conhecida como Rainha da Sofrência.","Minhas músicas falam muito sobre relacionamentos.","Uma das minhas músicas mais famosas é Infiel."]},
+{answer:"Ludmilla",clues:["Sou uma cantora brasileira.","Já usei outro nome artístico no início da carreira.","Tenho um projeto musical chamado Numanice.","Uma das minhas músicas famosas é Maldivas."]},
+{answer:"Sandy",clues:["Sou uma cantora e atriz brasileira.","Comecei minha carreira ainda criança.","Fiz dupla musical com meu irmão.","Meu irmão se chama Junior Lima."]},
+{answer:"Fátima Bernardes",clues:["Sou uma jornalista e apresentadora brasileira.","Trabalhei durante muitos anos em um telejornal.","Apresentei o programa Encontro.","Fui casada com William Bonner."]},
+{answer:"Maisa",clues:["Sou uma atriz e apresentadora brasileira.","Comecei minha carreira ainda criança.","Trabalhei no SBT.","Já atuei em novelas e filmes."]},
+{answer:"Paulo Gustavo",clues:["Fui um humorista e ator brasileiro.","Fiquei muito conhecido por interpretar uma mãe.","Minha personagem mais famosa se chama Dona Hermínia.","Protagonizei Minha Mãe é uma Peça."]},
+{answer:"Tatá Werneck",clues:["Sou uma atriz e humorista brasileira.","Sou conhecida pelo improviso e pelas entrevistas engraçadas.","Apresento um programa de entrevistas.","Meu programa se chama Lady Night."]},
+{answer:"Alok",clues:["Sou um DJ brasileiro.","Trabalho principalmente com música eletrônica.","Já me apresentei em grandes festivais internacionais.","Uma das minhas músicas famosas é Hear Me Now."]},
+{answer:"Pabllo Vittar",clues:["Sou uma cantora brasileira.","Fiquei conhecida por minha carreira musical e performances.","Já lancei músicas com artistas internacionais.","Uma das minhas músicas famosas é K.O."]},
+{answer:"Harvey Specter (Suits)",clues:["Sou personagem de uma série sobre advogados.","Sou conhecido pela confiança e elegância.","Trabalho em um escritório de advocacia em Nova York.","Sou um dos principais advogados de Suits."]},
+{answer:"Rachel Zane (Suits)",clues:["Sou personagem de uma série sobre advogados.","Trabalho em um escritório de advocacia.","Tenho um relacionamento com Mike Ross.","Sou interpretada por Meghan Markle."]},
+{answer:"Arya Stark (Game of Thrones)",clues:["Sou uma personagem de fantasia.","Faço parte de uma família importante do Norte.","Aprendi a lutar e a usar uma espada.","Minha espada se chama Agulha."]},
+{answer:"Penelope Featherington (Bridgerton)",clues:["Sou personagem de uma série de época.","Minha família tem várias filhas.","Tenho um grande segredo sobre minha identidade.","Sou a responsável por escrever Lady Whistledown."]},
+{answer:"Lorelai Gilmore (Gilmore Girls)",clues:["Sou personagem de uma série de televisão.","Tenho uma relação muito próxima com minha filha.","Adoro café e conversas rápidas.","Minha filha se chama Rory."]},
+{answer:"Rory Gilmore (Gilmore Girls)",clues:["Sou personagem de uma série de televisão.","Sou muito estudiosa e gosto de livros.","Estudei em Chilton e depois em Yale.","Sou filha de Lorelai Gilmore."]},
+{answer:"Olivia Pope (Scandal)",clues:["Sou protagonista de uma série dramática.","Trabalho resolvendo crises e escândalos.","Tenho uma empresa especializada em resolver problemas.","Sou interpretada por Kerry Washington."]},
+{answer:"Carrie Bradshaw (Sex and the City)",clues:["Sou personagem de uma série sobre relacionamentos.","Adoro moda e sapatos.","Escrevo sobre amor e vida em Nova York.","Sou interpretada por Sarah Jessica Parker."]},
+{answer:"Joe Goldberg (You)",clues:["Sou protagonista de uma série de suspense.","Trabalho em uma livraria em parte da história.","Tenho uma obsessão por algumas mulheres.","Sou interpretado por Penn Badgley."]},
+{answer:"Mulan",clues:["Sou uma personagem de animação da Disney.","Fingi ser um homem para entrar no exército.","Tenho um pequeno dragão como companheiro.","Meu companheiro se chama Mushu."]},
+{answer:"Rapunzel (Enrolados)",clues:["Sou uma princesa de uma animação.","Passei muitos anos vivendo isolada.","Tenho cabelos mágicos muito compridos.","Meu cabelo é dourado."]},
+{answer:"Po (Kung Fu Panda)",clues:["Sou protagonista de uma franquia de animação.","Adoro comida e artes marciais.","Treino com os Cinco Furiosos.","Sou um panda que se torna o Dragão Guerreiro."]},
+{answer:"Gru (Meu Malvado Favorito)",clues:["Sou protagonista de uma animação.","Comecei minha história como um vilão.","Adotei três meninas.","Sou acompanhado por vários Minions."]},
+{answer:"Woody (Toy Story)",clues:["Sou personagem de uma animação.","Sou um brinquedo que ganha vida.","Tenho uma amizade e rivalidade com Buzz Lightyear.","Sou um boneco de cowboy."]},
+{answer:"Dory (Procurando Nemo)",clues:["Sou personagem de uma animação.","Tenho dificuldade para lembrar das coisas.","Ajudo a procurar um peixe desaparecido.","Sou um peixe azul."]},
+{answer:"Simba (O Rei Leão)",clues:["Sou protagonista de uma animação.","Meu pai é um rei muito respeitado.","Fugi de casa depois de uma tragédia.","Sou um leão."]},
+{answer:"Lily Aldrin (How I Met Your Mother)",clues:["Sou personagem de uma sitcom.","Sou professora e artista.","Sou casada com Marshall.","Faço parte de um grupo de cinco amigos."]},
+{answer:"Marshall Eriksen (How I Met Your Mother)",clues:["Sou personagem de uma sitcom.","Estudei Direito.","Sou casado com Lily.","Sou conhecido por minha altura e meu jeito gentil."]},
+{answer:"April Kepner (Grey's Anatomy)",clues:["Sou personagem de uma série médica.","Sou médica e cirurgiã.","Tenho uma personalidade religiosa e muito determinada.","Trabalho no Grey Sloan Memorial."]},
+{answer:"Miranda Bailey (Grey's Anatomy)",clues:["Sou personagem de uma série médica.","Sou uma cirurgiã muito respeitada.","Já fui chefe de cirurgia.","Sou conhecida pelo apelido Nazi no início da série."]}
 );
 
 guessQuestions.push(
@@ -790,11 +1138,6 @@ moreQuestions.push(
   "Quem é mais provável de sobreviver sem internet por uma semana?"
 );
 
-
-
-// AJUSTES E CONTEÚDO EXTRA
-// Variações aceitas para respostas digitadas no jogo Adivinha.
-// O app.js pode consultar este objeto para aceitar nomes curtos e traduções.
 const answerAliases = {
   "Jack Sparrow (Piratas do Caribe)": ["Jack Sparrow","Jack"],
   "Wednesday Addams (Wandinha)": ["Wandinha","Wednesday","Wednesday Addams"],
@@ -815,7 +1158,6 @@ const answerAliases = {
   "Ursinho Pooh (Ursinho Pooh)": ["Winnie the Pooh","Pooh"]
 };
 
-// Complementa personagens clássicos que também podem aparecer no sorteio.
 characters.push(
   "Bugs Bunny (Looney Tunes)",
   "Daffy Duck (Looney Tunes)",
@@ -827,7 +1169,6 @@ characters.push(
 categoryWords["Personagens"] = characters;
 categoryWords["Famosos"] = celebrities.map(p=>p.name);
 
-// Mais cartas para Adivinha, mantendo quatro pistas progressivas.
 adivinhaCards.push(
   {answer:"Ariana Grande",clues:["Sou uma cantora norte-americana.","Comecei a carreira atuando em uma série juvenil.","Tenho um alcance vocal bastante conhecido.","Lancei sucessos como Thank U, Next e 7 Rings."]},
   {answer:"Miley Cyrus",clues:["Sou uma cantora e atriz norte-americana.","Fiquei famosa ainda adolescente em uma série do Disney Channel.","Interpretei Hannah Montana.","Cantei Flowers e Wrecking Ball."]},
@@ -861,7 +1202,6 @@ adivinhaCards.push(
   {answer:"Regina George (Meninas Malvadas)",clues:["Sou personagem de uma comédia adolescente.","Faço parte de um grupo popular da escola.","Sou conhecida por controlar as relações sociais.","Meu grupo é chamado As Poderosas."]}
 );
 
-// Mais perguntas numéricas variadas para o Jogo do Chute.
 guessQuestions.push(
   {q:"Quantos minutos dura uma hora e meia?",a:90,u:"minutos"},
   {q:"Quantos dias tem uma semana?",a:7,u:"dias"},
@@ -895,7 +1235,6 @@ guessQuestions.push(
   {q:"Quantos graus tem um ângulo reto?",a:90,u:"graus"}
 );
 
-// Perguntas extras para Quem é Mais?
 moreQuestions.push(
   "Quem é mais provável de esquecer por que entrou em um cômodo?",
   "Quem é mais provável de comprar passagem sem avisar ninguém?",
