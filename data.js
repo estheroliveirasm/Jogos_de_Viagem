@@ -1,8 +1,8 @@
 const games = [
 {id:"quem-sou-eu",name:"Quem sou eu?",icon:"🕵️",color:"yellow",description:"Descubra quem ou o que você é.",rules:["Escolha uma categoria e dificuldade.","Os outros participantes dão dicas.","Cada acerto vale 1 ponto."]},
-{id:"palavra-com-dica",name:"Palavra com dica",icon:"💬",color:"purple",description:"Faça sua equipe adivinhar o máximo de palavras.",rules:["Cada pessoa dá dicas de uma palavra.","Cada acerto vale 1 ponto.","Palavras puladas voltam no final."]},
-{id:"altura-famosos",name:"Acerte a altura",icon:"📏",color:"green",description:"Organize 10 famosos do mais alto ao mais baixo.",rules:["Organize 10 famosos do mais alto ao mais baixo.","Cada posição correta vale 1 ponto."]},
-{id:"idade-famosos",name:"Acerte a idade",icon:"🎂",color:"red",description:"Organize 10 famosos do mais velho ao mais novo.",rules:["Organize 10 famosos do mais velho ao mais novo.","Cada posição correta vale 1 ponto."]},
+{id:"palavra-com-dica",name:"Palavra com dica",icon:"💬",color:"purple",description:"Faça os outros participantes adivinharem o máximo de palavras.",rules:["Cada participante dá dicas de uma palavra na sua vez.","Cada acerto vale 1 ponto.","Palavras puladas voltam no final."]},
+{id:"altura-famosos",name:"Acerte a altura",icon:"📏",color:"green",description:"Organize 10 famosos do mais alto ao mais baixo.",rules:["Pode ser jogado individualmente ou em grupo.","Organize 10 famosos do mais alto ao mais baixo.","Cada posição correta vale 1 ponto."]},
+{id:"idade-famosos",name:"Acerte a idade",icon:"🎂",color:"red",description:"Organize 10 famosos do mais velho ao mais novo.",rules:["Pode ser jogado individualmente ou em grupo.","Organize 10 famosos do mais velho ao mais novo.","Cada posição correta vale 1 ponto."]},
 {id:"adivinha",name:"Adivinha",icon:"🔎",color:"purple",description:"Descubra a pessoa ou personagem com pistas progressivas.",rules:["Começa valendo 10 pontos.","Cada erro tira 1 ponto e libera outra pista.","Acertou? Marca os pontos restantes."]},
 {id:"chute",name:"Jogo do Chute",icon:"🎯",color:"green",description:"Aproxime-se da resposta com seu palpite numérico.",rules:["Todos registram um palpite secreto.","Os palpites aparecem juntos no final.","Quem chegar mais perto ganha 1 ponto."]},
 {id:"quem-e-mais",name:"Quem é Mais?",icon:"👀",color:"yellow",description:"Votem em segredo para responder perguntas divertidas.",rules:["Precisa de pelo menos 3 participantes.","Cada pessoa vota uma vez.","Quem receber mais votos perde 1 ponto; empate penaliza todos os empatados."]},
@@ -12,7 +12,16 @@ const games = [
 const categories=["Famosos","Música","Cinema","Personagens","Profissões","Animais","Objetos","Lugares","Esportes"];
 const difficulties=["Fácil","Médio","Difícil"];
 const timerOptions=[15,30,45,60,90,120];
-const matchSettings={minPlayers:2,maxPlayers:5,minRounds:1,maxRounds:20,pointsPerCorrectAnswer:1,maxHistory:50};
+const matchSettings={
+  minPlayers:2,
+  maxPlayers:5,
+  minRounds:1,
+  maxRounds:20,
+  pointsPerCorrectAnswer:1,
+  maxHistory:50,
+  soloGames:["altura-famosos","idade-famosos"],
+  tiebreakUsesOriginalGame:true
+};
 
 const internationalCelebrities = [
 ["Taylor Swift",36,180],["Beyoncé",45,169],["Rihanna",38,173],["Lady Gaga",40,155],
@@ -135,7 +144,7 @@ const characters = [
 "Darwin Watterson (O Incrível Mundo de Gumball)","Mordecai (Apenas um Show)","Rigby (Apenas um Show)","Scooby-Doo (Scooby-Doo)",
 "Salsicha (Scooby-Doo)","Velma Dinkley (Scooby-Doo)","Daphne Blake (Scooby-Doo)","Pernalonga (Looney Tunes)",
 "Patolino (Looney Tunes)","Piu-Piu (Looney Tunes)","Tom (Tom e Jerry)","Jerry (Tom e Jerry)","Pica-Pau (Pica-Pau)",
-"Mickey Mouse (Disney)","Minnie Mouse (Disney)","Donald Duck (Disney)","Pateta (Disney)","Stitch (Lilo & Stitch)","Lilo (Lilo & Stitch)",
+"Mickey (Disney)","Minnie (Disney)","Pato Donald (Disney)","Margarida (Disney)","Tio Patinhas (Disney)","Pateta (Disney)","Stitch (Lilo & Stitch)","Lilo (Lilo & Stitch)","Ursinho Pooh (Ursinho Pooh)",
 "Elsa (Frozen)","Anna (Frozen)","Olaf (Frozen)","Rapunzel (Enrolados)","Flynn Rider (Enrolados)","Ariel (A Pequena Sereia)",
 "Cinderela (Cinderela)","Bela (A Bela e a Fera)","Mulan (Mulan)","Simba (O Rei Leão)","Scar (O Rei Leão)","Timão (O Rei Leão)",
 "Pumba (O Rei Leão)","Woody (Toy Story)","Buzz Lightyear (Toy Story)","Jessie (Toy Story)","Relâmpago McQueen (Carros)",
@@ -781,4 +790,168 @@ moreQuestions.push(
   "Quem é mais provável de sobreviver sem internet por uma semana?"
 );
 
-console.log("Banco de dados ampliado!");
+
+
+// AJUSTES E CONTEÚDO EXTRA
+// Variações aceitas para respostas digitadas no jogo Adivinha.
+// O app.js pode consultar este objeto para aceitar nomes curtos e traduções.
+const answerAliases = {
+  "Jack Sparrow (Piratas do Caribe)": ["Jack Sparrow","Jack"],
+  "Wednesday Addams (Wandinha)": ["Wandinha","Wednesday","Wednesday Addams"],
+  "Wandinha Addams (Wandinha)": ["Wandinha","Wednesday","Wednesday Addams"],
+  "Donald Duck (Disney)": ["Pato Donald","Donald"],
+  "Pato Donald (Disney)": ["Donald Duck","Donald"],
+  "Mickey Mouse (Disney)": ["Mickey","Mickey Mouse"],
+  "Mickey (Disney)": ["Mickey Mouse"],
+  "Daisy Duck (Disney)": ["Margarida","Daisy"],
+  "Margarida (Disney)": ["Daisy Duck","Daisy"],
+  "Scrooge McDuck (Disney)": ["Tio Patinhas","Scrooge"],
+  "Tio Patinhas (Disney)": ["Scrooge McDuck","Scrooge"],
+  "Bugs Bunny (Looney Tunes)": ["Pernalonga","Bugs"],
+  "Pernalonga (Looney Tunes)": ["Bugs Bunny","Bugs"],
+  "Daffy Duck (Looney Tunes)": ["Patolino","Daffy"],
+  "Patolino (Looney Tunes)": ["Daffy Duck","Daffy"],
+  "Winnie the Pooh (Disney)": ["Ursinho Pooh","Pooh"],
+  "Ursinho Pooh (Ursinho Pooh)": ["Winnie the Pooh","Pooh"]
+};
+
+// Complementa personagens clássicos que também podem aparecer no sorteio.
+characters.push(
+  "Bugs Bunny (Looney Tunes)",
+  "Daffy Duck (Looney Tunes)",
+  "Daisy Duck (Disney)",
+  "Scrooge McDuck (Disney)",
+  "Winnie the Pooh (Disney)",
+  "Tio Patinhas (Disney)"
+);
+categoryWords["Personagens"] = characters;
+categoryWords["Famosos"] = celebrities.map(p=>p.name);
+
+// Mais cartas para Adivinha, mantendo quatro pistas progressivas.
+adivinhaCards.push(
+  {answer:"Ariana Grande",clues:["Sou uma cantora norte-americana.","Comecei a carreira atuando em uma série juvenil.","Tenho um alcance vocal bastante conhecido.","Lancei sucessos como Thank U, Next e 7 Rings."]},
+  {answer:"Miley Cyrus",clues:["Sou uma cantora e atriz norte-americana.","Fiquei famosa ainda adolescente em uma série do Disney Channel.","Interpretei Hannah Montana.","Cantei Flowers e Wrecking Ball."]},
+  {answer:"Selena Gomez",clues:["Sou cantora e atriz.","Comecei a carreira em produções da Disney.","Atuei em Os Feiticeiros de Waverly Place.","Também protagonizo a série Only Murders in the Building."]},
+  {answer:"Dua Lipa",clues:["Sou uma cantora britânica.","Tenho origem albanesa.","Cantei New Rules e Levitating.","Lancei o álbum Future Nostalgia."]},
+  {answer:"Ed Sheeran",clues:["Sou um cantor e compositor britânico.","Costumo tocar violão nas apresentações.","Cantei Shape of You e Perfect.","Meu cabelo ruivo é uma característica marcante."]},
+  {answer:"The Weeknd",clues:["Sou um cantor canadense.","Meu nome artístico começa com artigo em inglês.","Cantei Blinding Lights e Starboy.","Meu nome verdadeiro é Abel Tesfaye."]},
+  {answer:"Rihanna",clues:["Sou uma cantora de Barbados.","Também sou empresária no ramo de beleza.","Cantei Umbrella e Diamonds.","Minha marca de maquiagem é a Fenty Beauty."]},
+  {answer:"Robert Downey Jr.",clues:["Sou um ator norte-americano.","Interpretei um super-herói bilionário.","Atuei em Oppenheimer.","Fiquei muito conhecido como Tony Stark."]},
+  {answer:"Angelina Jolie",clues:["Sou uma atriz norte-americana.","Também trabalho como diretora e ativista humanitária.","Interpretei Lara Croft no cinema.","Atuei em Malévola."]},
+  {answer:"Ryan Reynolds",clues:["Sou um ator canadense.","Tenho fama de fazer humor e improvisar.","Atuei em Free Guy.","Interpretei Deadpool."]},
+  {answer:"Anne Hathaway",clues:["Sou uma atriz norte-americana.","Interpretei uma princesa em um filme dos anos 2000.","Atuei em O Diabo Veste Prada.","Também participei de Interestelar."]},
+  {answer:"Chris Hemsworth",clues:["Sou um ator australiano.","Interpretei um herói da Marvel.","Meu personagem usa um martelo.","Sou conhecido como Thor."]},
+  {answer:"Kurt Hummel (Glee)",clues:["Sou personagem de uma série musical.","Tenho interesse por moda e teatro.","Faço parte do coral New Directions.","Minha história faz parte da série Glee."]},
+  {answer:"Brittany Pierce (Glee)",clues:["Sou personagem de uma série musical.","Sou conhecida por comentários inesperados.","Tenho uma relação importante com Santana.","Estudo na escola McKinley em Glee."]},
+  {answer:"Finn Hudson (Glee)",clues:["Sou personagem de uma série musical.","Jogo futebol americano no começo da história.","Viro integrante do coral da escola.","Sou interpretado por Cory Monteith."]},
+  {answer:"Phoebe Buffay (Friends)",clues:["Sou personagem de uma sitcom.","Trabalho como massagista e cantora.","Tenho uma música chamada Smelly Cat.","Sou uma das seis amigas e amigos de Friends."]},
+  {answer:"Joey Tribbiani (Friends)",clues:["Sou personagem de uma sitcom.","Sou ator e adoro comida.","Tenho uma frase famosa sobre não dividir comida.","Meu melhor amigo é Chandler."]},
+  {answer:"Dwight Schrute (The Office)",clues:["Sou personagem de uma série de comédia.","Trabalho em uma empresa de papel.","Sou extremamente competitivo e leal ao chefe.","Tenho uma fazenda de beterrabas."]},
+  {answer:"Penny (The Big Bang Theory)",clues:["Sou personagem de uma sitcom.","Moro no mesmo prédio que dois físicos.","Trabalho inicialmente como garçonete.","Sou vizinha e amiga de Sheldon e Leonard."]},
+  {answer:"Steve Harrington (Stranger Things)",clues:["Sou personagem de uma série de ficção científica.","Começo como um adolescente popular.","Acabo protegendo as crianças da cidade.","Sou conhecido pelo cabelo muito bem arrumado."]},
+  {answer:"Enid Sinclair (Wandinha)",clues:["Sou personagem de uma série de mistério.","Sou colega de quarto da protagonista.","Tenho personalidade colorida e alegre.","Sou uma lobisomem em Wandinha."]},
+  {answer:"Berlin (La Casa de Papel)",clues:["Sou personagem de uma série espanhola.","Participo de um grande assalto.","Tenho uma relação familiar com o Professor.","Sou conhecido pelo nome de uma capital europeia."]},
+  {answer:"Daryl Dixon (The Walking Dead)",clues:["Sou personagem de uma série pós-apocalíptica.","Sou habilidoso em sobreviver e rastrear.","Tenho uma relação próxima com Carol.","Uso uma besta como marca registrada."]},
+  {answer:"Loki (Marvel)",clues:["Sou personagem da Marvel.","Tenho ligação com a mitologia nórdica.","Sou conhecido por minhas trapaças.","Sou irmão de Thor."]},
+  {answer:"Homem-Aranha (Marvel)",clues:["Sou um super-herói da Marvel.","Ganhei poderes depois da picada de um animal.","Solto teias e escalo paredes.","Meu nome verdadeiro mais conhecido é Peter Parker."]},
+  {answer:"Mulan (Mulan)",clues:["Sou protagonista de uma animação da Disney.","Entro no exército disfarçada.","Quero proteger minha família.","Minha história é inspirada em uma lenda chinesa."]},
+  {answer:"Stitch (Lilo & Stitch)",clues:["Sou um personagem azul de animação.","Fui criado em um experimento científico.","Vivo no Havaí com uma menina.","Aprendo o significado de família."]},
+  {answer:"Relâmpago McQueen (Carros)",clues:["Sou protagonista de uma animação.","Sou um carro de corrida vermelho.","Tenho o número 95.","Minha frase marcante é ligada à velocidade."]},
+  {answer:"Ansiedade (Divertida Mente 2)",clues:["Sou uma emoção de uma animação.","Tenho cor alaranjada e muita energia.","Quero planejar o futuro da protagonista.","Apareço em Divertida Mente 2."]},
+  {answer:"Regina George (Meninas Malvadas)",clues:["Sou personagem de uma comédia adolescente.","Faço parte de um grupo popular da escola.","Sou conhecida por controlar as relações sociais.","Meu grupo é chamado As Poderosas."]}
+);
+
+// Mais perguntas numéricas variadas para o Jogo do Chute.
+guessQuestions.push(
+  {q:"Quantos minutos dura uma hora e meia?",a:90,u:"minutos"},
+  {q:"Quantos dias tem uma semana?",a:7,u:"dias"},
+  {q:"Quantas semanas completas aproximadamente tem um ano?",a:52,u:"semanas"},
+  {q:"Quantos meses tem um trimestre?",a:3,u:"meses"},
+  {q:"Quantos centímetros tem uma polegada, aproximadamente?",a:2.54,u:"centímetros"},
+  {q:"Quantos litros cabem em um metro cúbico?",a:1000,u:"litros"},
+  {q:"Quantos vértices tem um cubo?",a:8,u:"vértices"},
+  {q:"Quantas faces tem um cubo?",a:6,u:"faces"},
+  {q:"Quantos lados tem um heptágono?",a:7,u:"lados"},
+  {q:"Quantos jogadores de cada equipe ficam em quadra no futsal?",a:5,u:"jogadores"},
+  {q:"Quantos jogadores de cada equipe ficam em quadra no handebol?",a:7,u:"jogadores"},
+  {q:"Quantos jogadores de cada equipe ficam em quadra no basquete?",a:5,u:"jogadores"},
+  {q:"Quantos minutos tem uma partida de basquete da NBA, sem prorrogação?",a:48,u:"minutos"},
+  {q:"Quantos quilômetros aproximadamente há entre a Terra e a Lua?",a:384400,u:"quilômetros"},
+  {q:"Qual é a temperatura de congelamento da água em graus Celsius?",a:0,u:"graus Celsius"},
+  {q:"Qual é a temperatura de ebulição da água ao nível do mar em graus Celsius?",a:100,u:"graus Celsius"},
+  {q:"Quantos litros de água cabem em uma caixa de 1.000 litros?",a:1000,u:"litros"},
+  {q:"Quantos países existem na América do Sul?",a:12,u:"países"},
+  {q:"Quantos municípios existem no Brasil?",a:5570,u:"municípios"},
+  {q:"Quantas unidades federativas existem no Brasil?",a:27,u:"unidades federativas"},
+  {q:"Quantos anos dura uma década?",a:10,u:"anos"},
+  {q:"Quantos anos dura meio século?",a:50,u:"anos"},
+  {q:"Quantos segundos existem em meia hora?",a:1800,u:"segundos"},
+  {q:"Quantos metros tem uma quadra oficial de vôlei de comprimento?",a:18,u:"metros"},
+  {q:"Quantos metros tem uma quadra oficial de vôlei de largura?",a:9,u:"metros"},
+  {q:"Quantos jogadores formam um time de futebol de campo em jogo?",a:11,u:"jogadores"},
+  {q:"Quantos títulos de Grand Slam existem no tênis em uma temporada?",a:4,u:"torneios"},
+  {q:"Quantas casas tem um tabuleiro de xadrez?",a:64,u:"casas"},
+  {q:"Quantos graus tem a soma dos ângulos internos de um triângulo?",a:180,u:"graus"},
+  {q:"Quantos graus tem um ângulo reto?",a:90,u:"graus"}
+);
+
+// Perguntas extras para Quem é Mais?
+moreQuestions.push(
+  "Quem é mais provável de esquecer por que entrou em um cômodo?",
+  "Quem é mais provável de comprar passagem sem avisar ninguém?",
+  "Quem é mais provável de virar a noite conversando?",
+  "Quem é mais provável de mandar mensagem para o grupo errado?",
+  "Quem é mais provável de começar uma discussão por causa de uma série?",
+  "Quem é mais provável de decorar falas de filmes?",
+  "Quem é mais provável de saber todos os memes do momento?",
+  "Quem é mais provável de gastar mais no delivery do que no mercado?",
+  "Quem é mais provável de fazer amizade com um desconhecido durante uma viagem?",
+  "Quem é mais provável de esquecer o carregador em casa?",
+  "Quem é mais provável de levar jogos para qualquer encontro?",
+  "Quem é mais provável de transformar uma história simples em uma novela?",
+  "Quem é mais provável de rir antes de terminar a própria piada?",
+  "Quem é mais provável de se atrasar mesmo morando perto?",
+  "Quem é mais provável de pesquisar tudo antes de tomar uma decisão?",
+  "Quem é mais provável de mudar de ideia cinco vezes?",
+  "Quem é mais provável de cantar a música inteira com a letra errada?",
+  "Quem é mais provável de fazer uma compra só por causa da embalagem?",
+  "Quem é mais provável de esquecer o que foi buscar no mercado?",
+  "Quem é mais provável de passar horas escolhendo um filme?",
+  "Quem é mais provável de dormir no transporte público e perder o ponto?",
+  "Quem é mais provável de fazer uma viagem só para comer?",
+  "Quem é mais provável de virar guia turístico do grupo?",
+  "Quem é mais provável de perder a chave dentro da própria bolsa?",
+  "Quem é mais provável de ficar conhecido por um apelido estranho?",
+  "Quem é mais provável de tentar resolver tudo sozinho?",
+  "Quem é mais provável de pedir ajuda para uma tarefa simples?",
+  "Quem é mais provável de ganhar uma discussão só no cansaço?",
+  "Quem é mais provável de começar um hobby e comprar todos os equipamentos?",
+  "Quem é mais provável de lembrar detalhes de uma conversa de anos atrás?"
+);
+
+// Categorias extras e parâmetros para o restante do aplicativo.
+const celebrityCategories = [
+  {id:"international",name:"Famosos internacionais"},
+  {id:"national",name:"Famosos nacionais"},
+  {id:"all",name:"Todos os famosos"}
+];
+
+const celebrityGameSettings = {
+  itemsPerRound:10,
+  heightOrder:"descending",
+  ageOrder:"descending",
+  pointsPerCorrectPosition:1,
+  avoidDuplicateValuesInRound:true,
+  avoidRepeatingCelebrityInMatch:true,
+  allowSolo:true
+};
+
+const wordGameSettings = {
+  quantityOptions:[5,6,7,8,10,12,15],
+  timerOptions:[15,30,45,60,90,120],
+  warningAtSeconds:10,
+  correctPoints:1,
+  skippedWordsReturnToQueue:true
+};
+
+console.log("Banco de dados atualizado e ampliado!");

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -26,13 +27,15 @@
           <img src="assets/icon.png" alt="Mascote gato preto">
         </div>
         <p>Desafie seus amigos. Descubra quem sabe mais!</p>
-        <button id="playButton" class="primary-button">
-          JOGAR <span>→</span>
-        </button>
+        <button id="playButton" class="primary-button">JOGAR <span>→</span></button>
       </div>
-
       <div class="home-decoration decoration-one"></div>
       <div class="home-decoration decoration-two"></div>
+      <footer class="home-footer">
+        <span class="studio-name">Matilda's Studio</span>
+        <span>Esther</span>
+        <span>@estheroliveirasm</span>
+      </footer>
     </section>
 
     <section id="gamesScreen" class="screen">
@@ -42,16 +45,12 @@
     </section>
 
     <section id="gameInfoScreen" class="screen">
-      <button class="back-button" data-screen="gamesScreen">
-        ← Voltar
-      </button>
+      <button class="back-button" data-screen="gamesScreen">← Voltar</button>
       <div id="gameInfo"></div>
     </section>
 
     <section id="setupScreen" class="screen">
-      <button class="back-button" data-screen="gamesScreen">
-        ← Voltar
-      </button>
+      <button class="back-button" data-screen="gamesScreen">← Voltar</button>
       <h2>Configurar partida</h2>
       <div id="setupContent"></div>
     </section>
@@ -71,9 +70,7 @@
     </section>
 
     <section id="historyScreen" class="screen">
-      <button class="back-button" data-screen="homeScreen">
-        ← Início
-      </button>
+      <button class="back-button" data-screen="homeScreen">← Início</button>
       <h2>Histórico de partidas</h2>
       <div id="historyContent"></div>
     </section>
@@ -81,14 +78,11 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
-
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js")
-          .catch(error =>
-            console.error("Erro ao registrar aplicativo:", error)
-          );
+          .catch(error => console.error("Erro ao registrar aplicativo:", error));
       });
     }
   </script>
