@@ -581,3 +581,24 @@ h2 {
 .suspect.solo{width:180px;margin:12px auto}
 .face{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
 .top-list{text-align:left}
+
+.song{border:3px solid var(--dark);border-radius:12px;padding:8px;margin:8px 0}
+.song h3,.song p{margin:2px 0}
+.song b{font-size:28px}
+
+/* Página dos jogos colorida */
+body:has(#gamesScreen.active) { background: linear-gradient(160deg, #fff3b0, #ffd6e8 35%, #d9ccff 65%, #c3f4ff); background-attachment: fixed; }
+#gamesList .game-card { border: 3px solid var(--dark); box-shadow: 0 6px 0 var(--dark); }
+#gamesList .game-icon { align-self: flex-start; background: #fff; border-radius: 50%; width: 64px; height: 64px; display: grid; place-items: center; }
+#gamesList .game-card:nth-child(12n+1) { background: linear-gradient(135deg, #ffe259, #ffa751); }
+#gamesList .game-card:nth-child(12n+2) { background: linear-gradient(135deg, #c9a0ff, #f9a8d4); }
+#gamesList .game-card:nth-child(12n+3) { background: linear-gradient(135deg, #84fab0, #8fd3f4); }
+#gamesList .game-card:nth-child(12n+4) { background: linear-gradient(135deg, #ff9a9e, #fecfef); }
+#gamesList .game-card:nth-child(12n+5) { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+#gamesList .game-card:nth-child(12n+6) { background: linear-gradient(135deg, #fddb92, #d1fdff); }
+#gamesList .game-card:nth-child(12n+7) { background: linear-gradient(135deg, #f6d365, #fda085); }
+#gamesList .game-card:nth-child(12n+8) { background: linear-gradient(135deg, #d4fc79, #96e6a1); }
+#gamesList .game-card:nth-child(12n+9) { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
+#gamesList .game-card:nth-child(12n+10) { background: linear-gradient(135deg, #5ee7df, #b490ca); }
+#gamesList .game-card:nth-child(12n+11) { background: linear-gradient(135deg, #ff9966, #ffd452); }
+#gamesList .game-card:nth-child(12n+12) { background: linear-gradient(135deg, #f093fb, #f5a3b8); }

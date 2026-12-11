@@ -1,4 +1,4 @@
-const CACHE_NAME = "jogos-de-viagem-v14";
+const CACHE_NAME = "jogos-de-viagem-v15";
 
 const FILES_TO_CACHE = [
   "./",
@@ -6,6 +6,7 @@ const FILES_TO_CACHE = [
   "./styles.css",
   "./data.js",
   "./app.js",
+  "./musica.js",
   "./manifest.json",
   "./assets/icon.png",
   "./assets/suspeitos/1.jpg",
