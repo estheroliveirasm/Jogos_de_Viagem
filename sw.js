@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "jogos-de-viagem-v11";
+const CACHE_NAME = "jogos-de-viagem-v12";
 
 const FILES_TO_CACHE = [
   "./",

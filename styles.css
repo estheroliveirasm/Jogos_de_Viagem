@@ -567,3 +567,10 @@ h2 {
 .celebrity-result .correct-answer { color: #7139c6; font-weight: 800; margin: 5px 0; }
 .celebrity-result small { color: #77717e; }
 #historyButton { position: relative; z-index: 1001; touch-action: manipulation; }
+
+.dice-row{display:flex;justify-content:center;gap:6px;margin:12px 0}
+.die{width:56px;height:60px;font-size:48px;line-height:1;border:3px solid var(--dark);border-radius:12px;background:var(--white);color:var(--dark);padding:0}
+.die.held{background:var(--yellow)}
+.general-sheet{display:grid;gap:6px;margin-top:14px}
+.general-sheet button{display:flex;justify-content:space-between;padding:10px 12px;border:2px solid var(--dark);border-radius:10px;background:var(--white);color:var(--dark);font:inherit}
+.general-sheet button:disabled{opacity:.5}

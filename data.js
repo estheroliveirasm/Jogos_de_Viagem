@@ -6,6 +6,7 @@ const games = [
 {id:"adivinha",name:"Adivinha",icon:"🔎",color:"purple",description:"Descubra a pessoa ou personagem com pistas progressivas.",rules:["Começa valendo 10 pontos.","Cada erro tira 1 ponto e libera outra pista.","Acertou? Marca os pontos restantes."]},
 {id:"chute",name:"Jogo do Chute",icon:"🎯",color:"green",description:"Aproxime-se da resposta com seu palpite numérico.",rules:["Todos registram um palpite secreto.","Os palpites aparecem juntos no final.","Quem chegar mais perto ganha 1 ponto."]},
 {id:"quem-e-mais",name:"Quem é Mais?",icon:"👀",color:"yellow",description:"Votem em segredo para responder perguntas divertidas.",rules:["Precisa de pelo menos 3 participantes.","Cada pessoa vota uma vez.","Quem receber mais votos perde 1 ponto; empate penaliza todos os empatados."]},
+{id:"general",name:"General",icon:"🎲",color:"purple",description:"Some mais pontos com 5 dados em 13 rodadas.",rules:["De 2 a 5 participantes, 13 rodadas.","Até 3 lançamentos por vez; toque nos dados que quer guardar.","Marque em uma linha vazia. Sem combinação, a linha fica com 0.","Cada linha só pode ser usada uma vez. Maior total vence."]},
 {id:"nota",name:"Jogo da Nota",icon:"⭐",color:"red",description:"Uma pessoa recebe uma nota secreta e outra tenta adivinhar.",rules:["Uma pessoa recebe uma nota de 0 a 10.","Outra faz perguntas e tenta adivinhar.","No final, revele a nota e se acertou."]}
 ];
 
