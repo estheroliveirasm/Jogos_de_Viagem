@@ -7,6 +7,8 @@ const games = [
 {id:"chute",name:"Jogo do Chute",icon:"🎯",color:"green",description:"Aproxime-se da resposta com seu palpite numérico.",rules:["Todos registram um palpite secreto.","Os palpites aparecem juntos no final.","Quem chegar mais perto ganha 1 ponto."]},
 {id:"quem-e-mais",name:"Quem é Mais?",icon:"👀",color:"yellow",description:"Votem em segredo para responder perguntas divertidas.",rules:["Precisa de pelo menos 3 participantes.","Cada pessoa vota uma vez.","Quem receber mais votos perde 1 ponto; empate penaliza todos os empatados."]},
 {id:"general",name:"General",icon:"🎲",color:"purple",description:"Some mais pontos com 5 dados em 13 rodadas.",rules:["De 2 a 5 participantes, 13 rodadas.","Até 3 lançamentos por vez; toque nos dados que quer guardar.","Marque em uma linha vazia. Sem combinação, a linha fica com 0.","Cada linha só pode ser usada uma vez. Maior total vence."]},
+{id:"suspeitos",name:"Suspeitos",icon:"🕵️‍♀️",color:"red",description:"Faça perguntas e descubra quem é o culpado.",rules:["Uma pessoa vê o culpado em segredo e dá as dicas.","A outra faz uma pergunta, ouve a resposta e toca na foto de um suspeito.","Começa valendo 10 pontos; cada erro tira 1."]},
+{id:"top10",name:"Top 10",icon:"🏆",color:"green",description:"Acerte os itens do ranking, um de cada vez.",rules:["Cada pessoa escreve uma resposta na sua vez.","Quem acerta continua; quem erra sai da pergunta.","1º lugar vale 10 pontos, 10º vale 1."]},
 {id:"nota",name:"Jogo da Nota",icon:"⭐",color:"red",description:"Uma pessoa recebe uma nota secreta e outra tenta adivinhar.",rules:["Uma pessoa recebe uma nota de 0 a 10.","Outra faz perguntas e tenta adivinhar.","No final, revele a nota e se acertou."]}
 ];
 
@@ -1295,3 +1297,35 @@ const wordGameSettings = {
 };
 
 console.log("Banco de dados atualizado e ampliado!");
+
+const top10Lists=[
+["Países mais visitados por turistas estrangeiros (2024)",["França","Espanha","Estados Unidos|EUA","Turquia","Itália","México","Reino Unido|Inglaterra","Alemanha","Japão","Grécia"]],
+["Maiores países do mundo em área",["Rússia","Canadá","Estados Unidos|EUA","China","Brasil","Austrália","Índia","Argentina","Cazaquistão","Argélia"]],
+["Países mais populosos do mundo",["Índia","China","Estados Unidos|EUA","Indonésia","Paquistão","Nigéria","Brasil","Bangladesh","Rússia","Etiópia"]],
+["Estados brasileiros mais populosos (Censo 2022)",["São Paulo|SP","Minas Gerais|MG","Rio de Janeiro|RJ","Bahia|BA","Paraná|PR","Rio Grande do Sul|RS","Pernambuco|PE","Ceará|CE","Pará|PA","Santa Catarina|SC"]],
+["Maiores estados brasileiros em área",["Amazonas|AM","Pará|PA","Mato Grosso|MT","Minas Gerais|MG","Bahia|BA","Mato Grosso do Sul|MS","Goiás|GO","Maranhão|MA","Rio Grande do Sul|RS","Tocantins|TO"]],
+["Cidades brasileiras mais populosas (Censo 2022)",["São Paulo|SP","Rio de Janeiro|Rio","Brasília","Fortaleza","Salvador","Belo Horizonte|BH","Manaus","Curitiba","Recife","Goiânia"]],
+["Maiores países da América do Sul em área",["Brasil","Argentina","Peru","Colômbia","Bolívia","Venezuela","Chile","Paraguai","Equador","Guiana"]],
+["Países mais populosos da América do Sul",["Brasil","Colômbia","Argentina","Peru","Venezuela","Chile","Equador","Bolívia","Paraguai","Uruguai"]],
+["Maiores países da África em área",["Argélia","República Democrática do Congo|RD Congo|Congo","Sudão","Líbia","Chade","Níger","Angola","Mali","África do Sul","Etiópia"]],
+["Montanhas mais altas do mundo",["Everest|Monte Everest","K2","Kangchenjunga","Lhotse","Makalu","Cho Oyu","Dhaulagiri","Manaslu","Nanga Parbat","Annapurna"]],
+["Maiores ilhas do mundo",["Groenlândia","Nova Guiné","Bornéu","Madagascar","Baffin|Ilha de Baffin","Sumatra","Honshu","Victoria|Ilha Vitória","Grã-Bretanha","Ellesmere"]],
+["Primeiros 10 elementos da tabela periódica",["Hidrogênio","Hélio","Lítio","Berílio","Boro","Carbono","Nitrogênio","Oxigênio","Flúor","Neônio"]],
+["Primeiras 10 letras do alfabeto grego",["Alfa|Alpha","Beta","Gama|Gamma","Delta","Épsilon","Zeta|Dzeta","Eta","Teta|Theta","Iota","Capa|Kappa"]],
+["Primeiros 10 presidentes do Brasil",["Deodoro da Fonseca|Deodoro","Floriano Peixoto|Floriano","Prudente de Morais","Campos Sales","Rodrigues Alves","Afonso Pena","Nilo Peçanha","Hermes da Fonseca|Hermes","Venceslau Brás","Delfim Moreira"]],
+["Primeiros 10 presidentes dos Estados Unidos",["George Washington|Washington","John Adams","Thomas Jefferson|Jefferson","James Madison|Madison","James Monroe|Monroe","John Quincy Adams|Quincy Adams","Andrew Jackson|Jackson","Martin Van Buren|Van Buren","William Henry Harrison|Harrison","John Tyler|Tyler"]],
+["Menores países do mundo em área",["Vaticano","Mônaco","Nauru","Tuvalu","San Marino","Liechtenstein","Ilhas Marshall","São Cristóvão e Névis","Maldivas","Malta"]],
+["Menores estados brasileiros em área",["Sergipe|SE","Alagoas|AL","Rio de Janeiro|RJ","Espírito Santo|ES","Rio Grande do Norte|RN","Paraíba|PB","Santa Catarina|SC","Pernambuco|PE","Amapá|AP","Ceará|CE"]],
+["Estados brasileiros menos populosos (Censo 2022)",["Roraima|RR","Amapá|AP","Acre|AC","Tocantins|TO","Rondônia|RO","Sergipe|SE","Mato Grosso do Sul|MS","Alagoas|AL","Piauí|PI","Rio Grande do Norte|RN"]],
+["Elementos 11 a 20 da tabela periódica",["Sódio","Magnésio","Alumínio","Silício","Fósforo","Enxofre","Cloro","Argônio","Potássio","Cálcio"]],
+["Primeiros 10 signos do zodíaco",["Áries","Touro","Gêmeos","Câncer","Leão","Virgem","Libra","Escorpião","Sagitário","Capricórnio"]],
+["Primeiras 10 sedes da Copa do Mundo masculina",["Uruguai","Itália","França","Brasil","Suíça","Suécia","Chile","Inglaterra","México","Alemanha|Alemanha Ocidental"]],
+["Escala de dureza de Mohs, do mais mole ao mais duro",["Talco","Gipsita|Gesso","Calcita","Fluorita","Apatita","Ortoclásio|Feldspato","Quartzo","Topázio","Coríndon","Diamante"]],
+["Primeiros 10 imperadores romanos",["Augusto","Tibério","Calígula","Cláudio","Nero","Galba","Otão|Oto","Vitélio","Vespasiano","Tito"]],
+["Primeiras 10 palavras do alfabeto da aviação (A a J)",["Alfa|Alpha","Bravo","Charlie","Delta","Echo|Eco","Foxtrot","Golf","Hotel","India","Juliett|Juliet"]],
+["Primeiros 10 estados brasileiros em ordem alfabética",["Acre","Alagoas","Amapá","Amazonas","Bahia","Ceará","Espírito Santo","Goiás","Maranhão","Mato Grosso"]],
+["Primeiros 10 números primos",["2|dois","3|três","5|cinco","7|sete","11|onze","13|treze","17|dezessete","19|dezenove","23|vinte e três","29|vinte e nove"]],
+["Primeiros 10 meses do ano",["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro"]]
+];
+
+top10Lists.sort(() => Math.random() - 0.5);
