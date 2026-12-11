@@ -585,7 +585,6 @@ h2 {
 .song{border:3px solid var(--dark);border-radius:12px;padding:8px;margin:8px 0}
 .song h3,.song p{margin:2px 0}
 .song b{font-size:28px}
-
 /* Página dos jogos colorida */
 body:has(#gamesScreen.active) { background: linear-gradient(160deg, #fff3b0, #ffd6e8 35%, #d9ccff 65%, #c3f4ff); background-attachment: fixed; }
 #gamesList .game-card { border: 3px solid var(--dark); box-shadow: 0 6px 0 var(--dark); }
