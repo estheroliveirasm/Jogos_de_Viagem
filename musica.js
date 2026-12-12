@@ -1,4 +1,4 @@
-games.push({id:"musica",name:"Antes ou Depois?",icon:"🎵",color:"purple",description:"O hit veio antes ou depois do anterior?",rules:["Aparece um hit com o ano de lançamento.","Diga se o próximo veio antes ou depois.","Cada acerto vale 1 ponto."]});
+games.push({id:"musica",name:"Antes ou Depois?",icon:"🎵",color:"purple",description:"O hit veio antes ou depois do anterior?",rules:["Aparece um hit com o ano de lançamento e, embaixo, outro hit com o ano escondido.","Diga se o segundo veio ANTES ou DEPOIS do primeiro. Acertou? 1 ponto.","Sozinho: continue até errar para bater seu recorde de sequência."]});
 // título;artista;ano
 const parseSongs=t=>t.trim().split('\n').map(l=>{const[title,artist,year]=l.split(';');return{title,artist,year:Number(year)}});
 const songs={national:parseSongs(`
@@ -139,5 +139,8 @@ if(songMatch!==state.scores){songMatch=state.scores;lastSong=null}
 const take=()=>{if(!songQueue.some(s=>pool.includes(s)&&s.year!==lastSong?.year))songQueue=[...pool].sort(()=>Math.random()-0.5);const i=songQueue.findIndex(s=>pool.includes(s)&&s.year!==lastSong?.year);return songQueue.splice(i,1)[0]};
 if(!lastSong)lastSong=take();const previous=lastSong,next=take();
 const song=(s,year)=>`<div class="song"><h3>${s.title}</h3><p>${s.artist}</p><b>${year}</b></div>`;
-card(`<h2>Vez de ${esc(player)}</h2>${song(previous,previous.year)}<p>Este outro hit veio antes ou depois?</p>${song(next,'????')}<button class="primary-button" data-guess="-1">⬅ ANTES</button><button class="primary-button" data-guess="1">DEPOIS ➡</button>`);
-$$('[data-guess]').forEach(b=>b.onclick=()=>{const ok=Math.sign(next.year-previous.year)===Number(b.dataset.guess);if(ok){state.scores[player]++;board()}lastSong=next;card(`<h2>${ok?'Acertou! +1':'Errou!'}</h2>${song(previous,previous.year)}${song(next,next.year)}<button id="nextSong" class="primary-button">CONTINUAR</button>`);$('#nextSong').onclick=advance})}
+card(`<h2>Vez de ${esc(player)}</h2>${state.players.length===1?`<p class="hint">Modo sozinho: continue acertando para aumentar sua sequência. Recorde: ${(()=>{try{return localStorage.getItem('recordeMusica')||0}catch{return 0}})()}</p>`:''}${song(previous,previous.year)}<p>Este outro hit veio antes ou depois?</p>${song(next,'????')}<button class="primary-button" data-guess="-1">⬅ ANTES</button><button class="primary-button" data-guess="1">DEPOIS ➡</button>`);
+$$('[data-guess]').forEach(b=>b.onclick=()=>{const ok=Math.sign(next.year-previous.year)===Number(b.dataset.guess);if(ok){state.scores[player]++;board()}lastSong=next;card(`<h2>${ok?'Acertou! +1':'Errou!'}</h2>${song(previous,previous.year)}${song(next,next.year)}<button id="nextSong" class="primary-button">CONTINUAR</button>`);$('#nextSong').onclick=(state.players.length===1&&!ok)?soloEnd:advance})}
+
+function soloEnd(){const score=state.scores[state.players[0]];let rec=0;try{rec=Number(localStorage.getItem('recordeMusica')||0);if(score>rec)localStorage.setItem('recordeMusica',score)}catch{}
+card(`<h2>Fim! Sequência: ${score}</h2><p>${score>rec?'🏆 NOVO RECORDE!':'Recorde: '+rec}</p><button id="soloFinish" class="primary-button">VER RESULTADO</button>`);$('#soloFinish').onclick=()=>{state.round=state.rounds+1;finishMatch()}}

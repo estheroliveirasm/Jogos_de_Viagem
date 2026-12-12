@@ -1,4 +1,4 @@
-const CACHE_NAME = "jogos-de-viagem-v17";
+const CACHE_NAME = "jogos-de-viagem-v19";
 
 const FILES_TO_CACHE = [
   "./",
@@ -7,6 +7,7 @@ const FILES_TO_CACHE = [
   "./data.js",
   "./app.js",
   "./musica.js",
+  "./extras.js",
   "./manifest.json",
   "./assets/icon.png",
   "./assets/suspeitos/1.jpg",
@@ -20,7 +21,16 @@ const FILES_TO_CACHE = [
   "./assets/suspeitos/9.jpg",
   "./assets/suspeitos/10.jpg",
   "./assets/suspeitos/11.jpg",
-  "./assets/suspeitos/12.jpg"
+  "./assets/suspeitos/12.jpg",
+  "./assets/suspeitos/13.jpg",
+  "./assets/suspeitos/14.jpg",
+  "./assets/suspeitos/15.jpg",
+  "./assets/suspeitos/16.jpg",
+  "./assets/suspeitos/17.jpg",
+  "./assets/suspeitos/18.jpg",
+  "./assets/suspeitos/19.jpg",
+  "./assets/suspeitos/20.jpg",
+  "./assets/suspeitos/21.jpg"
 ];
 
 self.addEventListener("install", event => {
