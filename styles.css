@@ -652,3 +652,57 @@ body:has(#gamesScreen.active) { background: linear-gradient(160deg, #fff3b0, #ff
 .mascot img { border-radius: 28px; border: 4px solid var(--dark); box-shadow: 0 8px 0 var(--dark); }
 .home-chips { max-width: 340px; gap: 8px; }
 .home-chips span { width: 40px; height: 40px; font-size: 22px; border-radius: 12px; }
+
+/* ===== Tela de escolha de jogos v2 ===== */
+.game-filters { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin: 0 -2px; scrollbar-width: none; }
+.game-filters::-webkit-scrollbar { display: none; }
+.chip { flex: 0 0 auto; padding: 9px 14px; border: 3px solid var(--dark); border-radius: 999px; background: #fff; color: var(--dark); font: inherit; font-weight: 800; box-shadow: 0 3px 0 var(--dark); cursor: pointer; }
+.chip.on { background: var(--purple); color: #fff; transform: translateY(2px); box-shadow: 0 1px 0 var(--dark); }
+#gamesList { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 900px) { #gamesList { grid-template-columns: repeat(3, 1fr); } }
+#gamesList .game-card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; padding: 14px; min-height: 190px; border-radius: 20px; transition: transform .15s; }
+#gamesList .game-card:hover { transform: translateY(-4px) rotate(-.8deg); }
+#gamesList .game-card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--dark); }
+#gamesList .game-icon { font-size: 34px; width: 58px; height: 58px; border: 3px solid var(--dark); }
+#gamesList .game-card h3 { font-size: 18px; margin: 6px 0 0; line-height: 1.1; }
+#gamesList .game-card p { font-size: 13px; margin: 0; font-weight: 600; line-height: 1.25; }
+.game-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+.game-badges em { font-style: normal; font-size: 11px; font-weight: 800; background: rgba(255,255,255,.85); border: 2px solid var(--dark); border-radius: 999px; padding: 2px 8px; }
+
+/* ===== Interface das partidas ===== */
+.game-banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 10px; padding: 10px 14px; border: 3px solid var(--dark); border-radius: 18px; box-shadow: 0 4px 0 var(--dark); }
+.gb-icon { font-size: 30px; background: #fff; border: 3px solid var(--dark); border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; }
+.gb-text { display: flex; flex-direction: column; line-height: 1.15; flex: 1; }
+.gb-text b { font-family: 'Fredoka', sans-serif; font-size: 20px; color: var(--dark); }
+.gb-text small { font-weight: 800; color: #3b2d57; }
+.gb-bar { width: 100%; height: 10px; background: rgba(255,255,255,.7); border: 2px solid var(--dark); border-radius: 99px; overflow: hidden; }
+.gb-bar i { display: block; height: 100%; background: var(--purple); transition: width .4s; }
+.score-team.active { background: var(--yellow); transform: translateY(-3px) scale(1.04); }
+.setup-card, .info-card { border: 3px solid var(--dark); box-shadow: 0 5px 0 var(--dark); border-radius: 22px; }
+.player-row input { border: 3px solid var(--dark); border-radius: 14px; padding: 12px 14px; font: inherit; font-weight: 700; width: 100%; }
+.player-row:nth-child(5n+1) input { border-left: 12px solid #ff6b9d; } .player-row:nth-child(5n+2) input { border-left: 12px solid #7139c6; }
+.player-row:nth-child(5n+3) input { border-left: 12px solid #2bb673; } .player-row:nth-child(5n+4) input { border-left: 12px solid #ffa400; }
+.player-row:nth-child(5n) input { border-left: 12px solid #1e9bd7; }
+.info-card ul { text-align: left; padding-left: 20px; } .info-card li { margin: 6px 0; }
+.match-card h2 { margin-top: 0; }
+.match-card input, .match-card select { border: 3px solid var(--dark); border-radius: 14px; padding: 12px; font: inherit; font-weight: 700; width: 100%; margin: 8px 0; box-sizing: border-box; }
+#resultContent { text-align: center; }
+
+.scoreboard { margin-top: 12px; }
+
+/* ===== Cartões de jogo mais vivos + Quiz ===== */
+#gamesList .game-card { position: relative; overflow: hidden; border-color: #2a1f3d; box-shadow: 0 6px 0 #2a1f3d; }
+#gamesList .game-card::after { content: var(--ic); position: absolute; right: -8px; bottom: -14px; font-size: 92px; opacity: .22; transform: rotate(-12deg); pointer-events: none; }
+#gamesList .game-card > * { position: relative; z-index: 1; }
+#gamesList .game-card h3, #gamesList .game-card p { color: inherit; }
+#gamesList .game-card h3 { text-shadow: 0 1px 0 rgba(0,0,0,.12); }
+.game-badges em { color: #2a1f3d; }
+.chip.on { background: linear-gradient(135deg, #7139c6, #e16ca8); }
+.quiz-q { font-size: 1.15rem; font-weight: 800; margin: 12px 0 16px; line-height: 1.3; color: var(--dark); }
+.quiz-opts { display: grid; gap: 10px; }
+.quiz-opt { padding: 14px 16px; border: 3px solid var(--dark); border-radius: 16px; background: #fff; color: var(--dark); font: inherit; font-weight: 800; text-align: left; box-shadow: 0 4px 0 var(--dark); cursor: pointer; }
+.quiz-opt:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--dark); }
+.quiz-opt:disabled { cursor: default; opacity: .75; }
+.quiz-opt.right { background: #6be58a; opacity: 1; }
+.quiz-opt.wrong { background: #ff8a8a; opacity: 1; }
+.quiz-fb { margin: 14px 0 6px; font-weight: 800; }
